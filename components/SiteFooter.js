@@ -63,6 +63,12 @@ export default function SiteFooter({ settings, categories = [] }) {
               >
                 E-Paper
               </Link>
+              <Link
+                href="/dmca"
+                className="px-3 py-1.5 rounded bg-slate-800/80 text-slate-200 hover:bg-[var(--accent)] hover:text-white transition-colors"
+              >
+                DMCA &amp; Copyright
+              </Link>
             </div>
           </div>
 
