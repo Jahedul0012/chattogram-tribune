@@ -1,29 +1,60 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, ChevronRight, Clock, MapPin, User } from 'lucide-react';
-import { getArticleBySlug, getArticles, getCategories, getCategoryName } from '@/lib/data';
+import { ArrowLeft, BookOpen, ChevronRight, Clock, MapPin, ShieldCheck, User } from 'lucide-react';
+import { getArticleBySlug, getArticles, getCategories, getCategoryName, getSettings } from '@/lib/data';
 import { estimateReadTime, formatDateTime, formatRelativeTime } from '@/lib/format';
 import NewsImage from '@/components/NewsImage';
 import ReadingProgress from '@/components/ReadingProgress';
 import ArticleBodyReader from '@/components/ArticleBodyReader';
+import ContentProtection from '@/components/ContentProtection';
 
 export const dynamic = 'force-dynamic';
 
+function getBaseUrl(settings) {
+  const domain = settings?.domain?.trim();
+  if (domain) return `https://${domain.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://jahedulislamhridoy.com').replace(/\/+$/, '');
+}
+
 export async function generateMetadata({ params }) {
-  const article = await getArticleBySlug(params.slug);
+  const [article, settings] = await Promise.all([getArticleBySlug(params.slug), getSettings()]);
   if (!article) {
     return { title: 'Story Not Found' };
   }
+  const baseUrl = getBaseUrl(settings);
+  const canonicalUrl = `${baseUrl}/article/${article.slug}`;
+  const siteName = settings?.siteName || 'Jahedul Islam Hridoy Tribune';
+
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: 'article',
+      url: canonicalUrl,
+      title: article.title,
+      description: article.excerpt,
+      siteName,
+      publishedTime: article.publishedAt,
+      authors: [article.author],
+      images: article.featuredImage ? [{ url: article.featuredImage, alt: article.title }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.excerpt,
+      images: article.featuredImage ? [article.featuredImage] : [],
+    },
   };
 }
 
 export default async function ArticlePage({ params }) {
-  const [article, categories] = await Promise.all([
+  const [article, categories, settings] = await Promise.all([
     getArticleBySlug(params.slug),
     getCategories(),
+    getSettings(),
   ]);
 
   if (!article) {
@@ -31,6 +62,10 @@ export default async function ArticlePage({ params }) {
   }
 
   const categoryName = getCategoryName(article.category, categories);
+  const baseUrl = getBaseUrl(settings);
+  const canonicalUrl = `${baseUrl}/article/${article.slug}`;
+  const siteName = settings?.siteName || 'Jahedul Islam Hridoy Tribune';
+  const pubYear = new Date(article.publishedAt).getFullYear();
 
   const [sameCategory, popular] = await Promise.all([
     getArticles({ category: article.category, sort: 'latest', limit: 6 }),
@@ -43,9 +78,45 @@ export default async function ArticlePage({ params }) {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.excerpt,
+    image: article.featuredImage ? [article.featuredImage] : [],
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    author: {
+      '@type': 'Person',
+      name: article.author,
+    },
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: siteName,
+      url: baseUrl,
+    },
+    copyrightHolder: {
+      '@type': 'Organization',
+      name: siteName,
+    },
+    copyrightYear: pubYear,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    articleSection: categoryName,
+    isAccessibleForFree: true,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ReadingProgress />
+      <ContentProtection canonicalUrl={canonicalUrl} siteName={siteName} />
+
       <div className="max-w-newspaper mx-auto px-4 py-6">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-5">
           <Link href="/" className="hover:text-[var(--accent)] font-medium">
@@ -61,7 +132,7 @@ export default async function ArticlePage({ params }) {
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <article className="lg:col-span-8 jannah-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+          <article className="lg:col-span-8 jannah-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-8 select-text">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <Link
                 href={`/category/${article.category}`}
@@ -104,7 +175,7 @@ export default async function ArticlePage({ params }) {
             </div>
 
             <figure className="mt-5 mb-6">
-              <div className="w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                 <NewsImage
                   src={article.featuredImage}
                   alt={article.title}
@@ -113,15 +184,39 @@ export default async function ArticlePage({ params }) {
                   priority
                   className="w-full h-full object-cover"
                 />
+                <span className="pointer-events-none select-none absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white/90 text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-sm">
+                  &copy; {siteName}
+                </span>
               </div>
               <figcaption className="mt-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 italic leading-snug border-l-2 border-[var(--accent)] pl-2.5">
-                {article.imageCaption || `${article.title} — Jahedul Islam Hridoy Tribune`}
+                {article.imageCaption || `${article.title} — ${siteName}`}
               </figcaption>
             </figure>
 
             <ArticleBodyReader paragraphs={paragraphs} />
 
-            <div className="mt-9 p-4 sm:p-5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-start gap-4">
+            {/* Copyright & DMCA Proof Box */}
+            <div className="mt-8 p-4 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-xs text-slate-600 dark:text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+                  <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
+                  <span>Original Report &middot; DMCA Protected</span>
+                </span>
+                <Link href="/dmca" className="font-bold text-[var(--accent)] hover:underline">
+                  Copyright &amp; DMCA Policy &rarr;
+                </Link>
+              </div>
+              <p className="leading-relaxed">
+                &copy; {pubYear} {siteName}. First published on{' '}
+                <time dateTime={article.publishedAt}>{article.publishedAt}</time>. Canonical ID:{' '}
+                <code className="text-[11px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">
+                  {article._id}
+                </code>
+                . Unauthorized copying or reposting without written credit is subject to DMCA takedown.
+              </p>
+            </div>
+
+            <div className="mt-6 p-4 sm:p-5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-start gap-4">
               <div className="w-11 h-11 rounded-full bg-[var(--accent)] text-white font-serif font-extrabold text-lg flex items-center justify-center shrink-0">
                 {String(article.author || 'T').charAt(0).toUpperCase()}
               </div>
@@ -133,7 +228,7 @@ export default async function ArticlePage({ params }) {
                   {article.author}
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                  Newsroom correspondent covering {categoryName} &amp; {article.district} affairs for Jahedul Islam Hridoy Tribune.
+                  Newsroom correspondent covering {categoryName} &amp; {article.district} affairs for {siteName}.
                 </p>
               </div>
             </div>
