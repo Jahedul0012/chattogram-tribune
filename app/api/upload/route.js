@@ -5,6 +5,15 @@ import { isAdminAuthenticated } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+
 export async function POST(request) {
   if (!isAdminAuthenticated()) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
@@ -18,7 +27,22 @@ export async function POST(request) {
       return NextResponse.json({ error: 'No image file provided.' }, { status: 400 });
     }
 
+    const mime = String(file.type || '').toLowerCase();
+    if (mime && !ALLOWED_MIME_TYPES.has(mime)) {
+      return NextResponse.json(
+        { error: 'Unsupported file type. Only JPG, PNG, WebP, and GIF images are allowed.' },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
+    if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+      return NextResponse.json(
+        { error: 'Image is too large. Maximum allowed size is 5 MB.' },
+        { status: 413 }
+      );
+    }
+
     const buffer = Buffer.from(bytes);
     const apiKey = (process.env.IMGBB_API_KEY || '').trim();
 
