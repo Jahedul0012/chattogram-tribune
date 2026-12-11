@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
 import { isAdminAuthenticated } from '@/lib/auth';
+import { connectDB, hasDatabase } from '@/lib/db';
+import { Media } from '@/lib/models';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +29,7 @@ export async function POST(request) {
       return NextResponse.json({ error: 'No image file provided.' }, { status: 400 });
     }
 
-    const mime = String(file.type || '').toLowerCase();
+    const mime = String(file.type || 'image/jpeg').toLowerCase();
     if (mime && !ALLOWED_MIME_TYPES.has(mime)) {
       return NextResponse.json(
         { error: 'Unsupported file type. Only JPG, PNG, WebP, and GIF images are allowed.' },
@@ -44,8 +46,25 @@ export async function POST(request) {
     }
 
     const buffer = Buffer.from(bytes);
-    const apiKey = (process.env.IMGBB_API_KEY || '').trim();
 
+    // Primary reliable storage: MongoDB Media collection (avoids ImgBB fetch/503 failures)
+    if (hasDatabase()) {
+      await connectDB();
+      const saved = await Media.create({
+        filename: String(file.name || 'upload.jpg').slice(0, 120),
+        mime: mime || 'image/jpeg',
+        data: buffer,
+      });
+      return NextResponse.json({
+        ok: true,
+        url: `/api/media/${saved._id}`,
+        storage: 'mongodb',
+        message: 'Image uploaded successfully.',
+      });
+    }
+
+    // Secondary: ImgBB when no MongoDB is configured
+    const apiKey = (process.env.IMGBB_API_KEY || '').trim();
     if (apiKey) {
       const base64Image = buffer.toString('base64');
       const imgbbForm = new URLSearchParams();
@@ -57,7 +76,14 @@ export async function POST(request) {
         body: imgbbForm.toString(),
       });
 
-      const json = await res.json();
+      const raw = await res.text();
+      let json = null;
+      try {
+        json = JSON.parse(raw);
+      } catch {
+        json = null;
+      }
+
       if (!res.ok || !json?.success || !json?.data?.url) {
         return NextResponse.json(
           { error: json?.error?.message || 'ImgBB upload failed.' },
@@ -73,6 +99,7 @@ export async function POST(request) {
       });
     }
 
+    // Local filesystem fallback for dev without DB
     const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
     await fs.mkdir(uploadsDir, { recursive: true });
 
@@ -92,8 +119,7 @@ export async function POST(request) {
       ok: true,
       url: `/uploads/${filename}`,
       storage: 'local',
-      message:
-        'IMGBB_API_KEY is not set — image saved locally to public/uploads/. Set IMGBB_API_KEY in .env.local for cloud image hosting.',
+      message: 'Image saved locally to public/uploads/.',
     });
   } catch (err) {
     return NextResponse.json(
