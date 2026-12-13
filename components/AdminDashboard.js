@@ -82,6 +82,8 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const [showArticleForm, setShowArticleForm] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadNotice, setUploadNotice] = useState('');
+  const [avatarUploading, setAvatarUploading] = useState(false);
+  const [avatarNotice, setAvatarNotice] = useState('');
 
   const [catForm, setCatForm] = useState({ name: '', slug: '', description: '', order: 15 });
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
@@ -205,6 +207,30 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       setUploadNotice('Network error while uploading image.');
     } finally {
       setUploading(false);
+      e.target.value = '';
+    }
+  }
+
+  async function handleAvatarUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setAvatarUploading(true);
+    setAvatarNotice('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        setAvatarNotice(data.error || 'Upload failed.');
+      } else {
+        setSettings((prev) => ({ ...prev, founderAvatar: data.url }));
+        setAvatarNotice('Profile photo uploaded! Click Save Settings to apply.');
+      }
+    } catch {
+      setAvatarNotice('Network error while uploading profile photo.');
+    } finally {
+      setAvatarUploading(false);
       e.target.value = '';
     }
   }
@@ -1074,6 +1100,106 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
               className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
             />
+          </div>
+
+          {/* About Me / Founder Profile */}
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
+              About Me / Founder Profile
+            </h3>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="w-20 h-20 rounded-full border-2 border-slate-300 dark:border-slate-700 bg-slate-900 overflow-hidden shrink-0 flex items-center justify-center text-white font-serif font-bold text-xl">
+                {settings.founderAvatar ? (
+                  <img
+                    src={settings.founderAvatar}
+                    alt="Profile preview"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  'JH'
+                )}
+              </div>
+              <div className="flex-1 space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  Profile Photo URL or Upload
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={settings.founderAvatar || ''}
+                    onChange={(e) => setSettings({ ...settings, founderAvatar: e.target.value })}
+                    placeholder="https://... or click Upload"
+                    className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                  />
+                  <label className="inline-flex items-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-[var(--accent)] text-white text-xs font-bold px-3.5 py-2 rounded cursor-pointer shrink-0 transition-colors">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{avatarUploading ? '...' : 'Upload'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleAvatarUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {avatarNotice && (
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300">{avatarNotice}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  value={settings.founderName || ''}
+                  onChange={(e) => setSettings({ ...settings, founderName: e.target.value })}
+                  placeholder="Jahedul Islam Hridoy"
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Role / Title
+                </label>
+                <input
+                  type="text"
+                  value={settings.founderRole || ''}
+                  onChange={(e) => setSettings({ ...settings, founderRole: e.target.value })}
+                  placeholder="Founder & Chief Editor"
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Location
+                </label>
+                <input
+                  type="text"
+                  value={settings.founderLocation || ''}
+                  onChange={(e) => setSettings({ ...settings, founderLocation: e.target.value })}
+                  placeholder="Chattogram, Bangladesh"
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                About Me Bio
+              </label>
+              <textarea
+                rows={4}
+                value={settings.founderBio || ''}
+                onChange={(e) => setSettings({ ...settings, founderBio: e.target.value })}
+                placeholder="Write a short bio about yourself..."
+                className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+              />
+            </div>
           </div>
 
           <button
