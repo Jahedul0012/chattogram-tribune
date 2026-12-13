@@ -140,6 +140,21 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
+        {(settings?.watermarkMode || 'both') !== 'off' &&
+          (settings?.watermarkMode === 'background' || (settings?.watermarkMode || 'both') === 'both') &&
+          (settings?.watermarkUrl || '/watermark.jpg') && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none fixed inset-0 z-30 flex items-center justify-center overflow-hidden"
+            >
+              <img
+                src={settings?.watermarkUrl || '/watermark.jpg'}
+                alt=""
+                style={{ opacity: Number(settings?.watermarkOpacity ?? 0.08) }}
+                className="w-[68vw] max-w-[420px] aspect-square rounded-full object-cover"
+              />
+            </div>
+          )}
         <SiteHeader
           settings={settings}
           formattedDate={formattedDate}
