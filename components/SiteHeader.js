@@ -147,7 +147,7 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
 
             <div className="flex justify-center text-center">
               <TribuneLogo
-                tagline={settings?.tagline || 'Voice of the Port City'}
+                tagline={settings?.tagline || 'Official Website · জাহিদুল ইসলাম হৃদয়'}
                 light={isDarkHeader}
               />
             </div>

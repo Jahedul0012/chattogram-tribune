@@ -35,7 +35,7 @@ export default function SiteFooter({ settings, categories = [] }) {
           <div className="md:col-span-5">
             <div className="flex justify-start mb-4">
               <TribuneLogo
-                tagline={settings?.tagline || 'Voice of the Port City'}
+                tagline={settings?.tagline || 'Official Website · জাহিদুল ইসলাম হৃদয়'}
                 size="sm"
                 light
                 align="left"
@@ -173,10 +173,10 @@ export default function SiteFooter({ settings, categories = [] }) {
       <div className="bg-[#05080F] text-slate-400 text-xs border-t border-slate-800/80">
         <div className="max-w-newspaper mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <p>
-            &copy; {year} {settings?.siteName || 'Jahedul Islam Hridoy Tribune'} ({settings?.domain || 'jahedulislamhridoy.com'}). All rights reserved.
+            &copy; {year} {settings?.siteName || 'Jahedul Islam Hridoy'} ({settings?.domain || 'jahedulislamhridoy.com'}). All rights reserved.
           </p>
           <p className="text-slate-500">
-            {settings?.editorName || 'Editorial Board, Jahedul Islam Hridoy Tribune'}
+            {settings?.editorName || 'Jahedul Islam Hridoy'}
           </p>
         </div>
       </div>

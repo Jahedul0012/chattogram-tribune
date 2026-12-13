@@ -406,7 +406,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-slate-900 dark:border-slate-700 pb-4 mb-5">
         <div>
           <h1 className="font-serif text-3xl font-extrabold text-slate-900 dark:text-white">
-            Jahedul Islam Hridoy Tribune Admin
+            Jahedul Islam Hridoy Admin
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Manage articles, sections, theme appearance, and site settings.
@@ -969,7 +969,19 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
           className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-6 space-y-4 max-w-3xl"
         >
           <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">Site Settings</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Site Name
+              </label>
+              <input
+                type="text"
+                value={settings.siteName || ''}
+                onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
+                placeholder="Jahedul Islam Hridoy"
+                className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+              />
+            </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Domain
