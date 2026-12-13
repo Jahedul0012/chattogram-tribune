@@ -184,6 +184,16 @@ export default async function ArticlePage({ params }) {
                   priority
                   className="w-full h-full object-cover"
                 />
+                {(settings?.watermarkMode || 'both') !== 'off' &&
+                  (settings?.watermarkMode === 'images' || (settings?.watermarkMode || 'both') === 'both') &&
+                  (settings?.watermarkUrl || '/watermark.jpg') && (
+                    <img
+                      src={settings?.watermarkUrl || '/watermark.jpg'}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none select-none absolute bottom-3 left-3 w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover opacity-55 border border-white/25 shadow-md"
+                    />
+                  )}
                 <span className="pointer-events-none select-none absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white/90 text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-sm">
                   &copy; {siteName}
                 </span>
