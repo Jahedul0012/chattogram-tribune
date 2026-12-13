@@ -7,12 +7,43 @@ import { formatFullDate } from '@/lib/format';
 import { resolveThemeConfig } from '@/lib/themes';
 
 export const metadata = {
+  metadataBase: new URL('https://jahedulislamhridoy.com'),
   title: {
-    default: 'Jahedul Islam Hridoy Tribune — Voice of the Port City',
-    template: '%s | Jahedul Islam Hridoy Tribune',
+    default: 'Jahedul Islam Hridoy — Official Website (জাহিদুল ইসলাম হৃদয়)',
+    template: '%s | Jahedul Islam Hridoy',
   },
   description:
-    'Jahedul Islam Hridoy Tribune is an independent English-language news portal covering Chattogram, the Bay of Bengal port economy, coastal Bangladesh, national affairs, sports, opinion, and world news.',
+    'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, Founder & Chief Editor, and CSE Student at BGC Trust University Bangladesh from Boalkhali, Chattogram. Read articles, news, and updates at jahedulislamhridoy.com.',
+  keywords: [
+    'Jahedul Islam Hridoy',
+    'জাহিদুল ইসলাম হৃদয়',
+    'jahedulislamhridoy',
+    'jahedulislamhridoy.com',
+    'Jahedul Islam Hridoy Chattogram',
+    'Jahedul Islam Hridoy Boalkhali',
+    'Jahedul Islam Hridoy BGC Trust University',
+    'h4idoy',
+  ],
+  authors: [{ name: 'Jahedul Islam Hridoy', url: 'https://jahedulislamhridoy.com/about' }],
+  creator: 'Jahedul Islam Hridoy',
+  publisher: 'Jahedul Islam Hridoy',
+  alternates: {
+    canonical: 'https://jahedulislamhridoy.com',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://jahedulislamhridoy.com',
+    siteName: 'Jahedul Islam Hridoy',
+    title: 'Jahedul Islam Hridoy — Official Website (জাহিদুল ইসলাম হৃদয়)',
+    description:
+      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, CSE Student, and Independent Publisher from Chattogram, Bangladesh.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jahedul Islam Hridoy — Official Website (জাহিদুল ইসলাম হৃদয়)',
+    description:
+      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) from Chattogram, Bangladesh.',
+  },
 };
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +52,65 @@ export default async function RootLayout({ children }) {
   const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
   const formattedDate = formatFullDate(new Date());
   const theme = resolveThemeConfig(settings);
+
+  const baseUrl = `https://${(settings?.domain || 'jahedulislamhridoy.com').replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  const avatarUrl = settings?.founderAvatar
+    ? settings.founderAvatar.startsWith('http')
+      ? settings.founderAvatar
+      : `${baseUrl}${settings.founderAvatar}`
+    : undefined;
+
+  const sameAs = [
+    settings?.facebookUrl,
+    settings?.twitterUrl,
+    settings?.youtubeUrl,
+    settings?.instagramUrl,
+  ].filter(
+    (u) =>
+      u &&
+      ![
+        'https://facebook.com',
+        'https://x.com',
+        'https://youtube.com',
+        'https://instagram.com',
+      ].includes(u.trim().replace(/\/+$/, ''))
+  );
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Jahedul Islam Hridoy',
+      alternateName: ['জাহিদুল ইসলাম হৃদয়', 'jahedulislamhridoy.com'],
+      url: baseUrl,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${baseUrl}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: settings?.founderName || 'Jahedul Islam Hridoy',
+      alternateName: ['জাহিদুল ইসলাম হৃদয়', 'h4idoy'],
+      url: baseUrl,
+      image: avatarUrl,
+      jobTitle: settings?.founderRole || 'Founder, Chief Editor & Digital Creator',
+      description:
+        settings?.founderBio ||
+        'Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) is a Digital Creator, Founder & Chief Editor, and CSE undergraduate at BGC Trust University Bangladesh from Boalkhali, Chattogram.',
+      homeLocation: {
+        '@type': 'Place',
+        name: settings?.founderLocation || 'Boalkhali, Chattogram, Bangladesh',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'BGC Trust University Bangladesh',
+      },
+      sameAs,
+    },
+  ];
 
   const initScript = `(function(){try{var s=localStorage.getItem('jiht-color-mode')||'${theme.darkModeDefault}';var d=s==='dark'||(s==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
@@ -43,6 +133,10 @@ export default async function RootLayout({ children }) {
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
