@@ -5,9 +5,9 @@ import { getSettings } from '@/lib/data';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'About Me & Newsroom',
+  title: 'About Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
-    'Meet Jahedul Islam Hridoy — Founder & Chief Editor of Jahedul Islam Hridoy Tribune, Voice of the Port City.',
+    'Official profile of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Founder, Chief Editor & Digital Creator from Boalkhali, Chattogram, Bangladesh.',
 };
 
 export default async function AboutPage() {
@@ -79,6 +79,9 @@ export default async function AboutPage() {
               <h1 className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 {founderName}
               </h1>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                জাহিদুল ইসলাম হৃদয়
+              </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-[var(--accent)]" />
