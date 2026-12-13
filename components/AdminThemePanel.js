@@ -287,6 +287,83 @@ export default function AdminThemePanel({ settings, setSettings, onSave, saving 
         </section>
       </div>
 
+      {/* 4. Site Watermark (জলছাপ) */}
+      <section className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
+              Site Watermark (জলছাপ)
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Control where your watermark image appears and how subtle or bold it looks.
+            </p>
+          </div>
+          {(settings.watermarkUrl || '/watermark.jpg') && (
+            <img
+              src={settings.watermarkUrl || '/watermark.jpg'}
+              alt="Watermark preview"
+              className="w-12 h-12 rounded-full object-cover border border-slate-300 dark:border-slate-700 shrink-0"
+            />
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {[
+            { id: 'both', label: 'Background + Photos' },
+            { id: 'background', label: 'Background Only' },
+            { id: 'images', label: 'Photos Only' },
+            { id: 'off', label: 'Off' },
+          ].map((mode) => {
+            const active = (settings.watermarkMode || 'both') === mode.id;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setSettings({ ...settings, watermarkMode: mode.id })}
+                className={`py-2 px-3 rounded border text-xs font-bold transition-colors ${
+                  active
+                    ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {mode.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Background Opacity: {Math.round(Number(settings.watermarkOpacity ?? 0.08) * 100)}%
+            </label>
+            <input
+              type="range"
+              min="0.03"
+              max="0.25"
+              step="0.01"
+              value={Number(settings.watermarkOpacity ?? 0.08)}
+              onChange={(e) =>
+                setSettings({ ...settings, watermarkOpacity: Number(e.target.value) })
+              }
+              className="w-full accent-[var(--accent)]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Watermark Image URL
+            </label>
+            <input
+              type="text"
+              value={settings.watermarkUrl ?? '/watermark.jpg'}
+              onChange={(e) => setSettings({ ...settings, watermarkUrl: e.target.value })}
+              placeholder="/watermark.jpg"
+              className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-xs"
+            />
+          </div>
+        </div>
+      </section>
+
       <div className="flex items-center gap-4">
         <button
           type="submit"
