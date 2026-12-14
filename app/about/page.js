@@ -55,9 +55,9 @@ export default async function AboutPage() {
         </div>
 
         <div className="px-6 sm:px-10 pb-8">
-          <div className="flex flex-col sm:flex-row sm:items-end gap-5 -mt-16 sm:-mt-20 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-5 mb-6">
             {/* Profile Avatar */}
-            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-white dark:border-[#111827] bg-slate-900 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
+            <div className="-mt-16 sm:-mt-20 relative z-10 w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-white dark:border-[#111827] bg-slate-900 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
               {founderAvatar ? (
                 <img
                   src={founderAvatar}
@@ -71,7 +71,7 @@ export default async function AboutPage() {
               )}
             </div>
 
-            <div className="sm:pb-2 flex-1">
+            <div className="pt-1 sm:pt-4 flex-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[var(--accent)] mb-1">
                 <Award className="w-3.5 h-3.5" />
                 <span>{founderRole}</span>
