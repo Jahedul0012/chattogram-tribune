@@ -150,8 +150,8 @@ export default async function RootLayout({ children }) {
               <img
                 src={settings?.watermarkUrl || '/watermark.jpg'}
                 alt=""
-                style={{ opacity: Number(settings?.watermarkOpacity ?? 0.08) }}
-                className="w-[68vw] max-w-[420px] aspect-square rounded-full object-cover"
+                style={{ opacity: Number(settings?.watermarkOpacity ?? 0.11) }}
+                className="w-[84vw] max-w-[640px] sm:max-w-[680px] aspect-square rounded-full object-cover"
               />
             </div>
           )}
