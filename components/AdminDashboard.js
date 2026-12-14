@@ -54,6 +54,7 @@ const EMPTY_ARTICLE = {
   excerpt: '',
   body: '',
   featuredImage: '',
+  videoUrl: '',
   imageCaption: '',
   featured: false,
   lead: false,
@@ -82,6 +83,8 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const [showArticleForm, setShowArticleForm] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadNotice, setUploadNotice] = useState('');
+  const [videoUploading, setVideoUploading] = useState(false);
+  const [videoNotice, setVideoNotice] = useState('');
   const [avatarUploading, setAvatarUploading] = useState(false);
   const [avatarNotice, setAvatarNotice] = useState('');
 
@@ -162,6 +165,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
     setEditingId(null);
     setArticleForm({ ...EMPTY_ARTICLE, publishedAt: toDateTimeLocal(new Date()) });
     setUploadNotice('');
+    setVideoNotice('');
     setShowArticleForm(true);
   }
 
@@ -177,6 +181,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       excerpt: art.excerpt || '',
       body: art.body || '',
       featuredImage: art.featuredImage || '',
+      videoUrl: art.videoUrl || '',
       imageCaption: art.imageCaption || '',
       featured: Boolean(art.featured),
       lead: Boolean(art.lead),
@@ -184,6 +189,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       publishedAt: toDateTimeLocal(art.publishedAt),
     });
     setUploadNotice('');
+    setVideoNotice('');
     setShowArticleForm(true);
   }
 
@@ -207,6 +213,30 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       setUploadNotice('Network error while uploading image.');
     } finally {
       setUploading(false);
+      e.target.value = '';
+    }
+  }
+
+  async function handleVideoUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setVideoUploading(true);
+    setVideoNotice('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        setVideoNotice(data.error || 'Video upload failed.');
+      } else {
+        setArticleForm((prev) => ({ ...prev, videoUrl: data.url }));
+        setVideoNotice(data.message || 'Video uploaded successfully.');
+      }
+    } catch {
+      setVideoNotice('Network error while uploading video.');
+    } finally {
+      setVideoUploading(false);
       e.target.value = '';
     }
   }
@@ -726,6 +756,59 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
                     className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Video Upload / YouTube URL (Optional)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={articleForm.videoUrl}
+                    onChange={(e) =>
+                      setArticleForm({ ...articleForm, videoUrl: e.target.value })
+                    }
+                    placeholder="Upload MP4/WebM/MOV (max 12 MB) or paste YouTube / direct video link"
+                    className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                  />
+                  <label className="inline-flex items-center gap-1.5 bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-white text-xs font-bold px-3.5 py-2 rounded cursor-pointer shrink-0 transition-colors">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{videoUploading ? 'Uploading...' : 'Upload Video'}</span>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime,video/ogg,.mp4,.webm,.mov"
+                      onChange={handleVideoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {articleForm.videoUrl && (
+                  <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                    {!/youtube\.com|youtu\.be/i.test(articleForm.videoUrl) && (
+                      <video
+                        src={articleForm.videoUrl}
+                        controls
+                        className="w-56 aspect-video rounded border border-slate-200 dark:border-slate-700 bg-black"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setArticleForm((prev) => ({ ...prev, videoUrl: '' }));
+                        setVideoNotice('');
+                      }}
+                      className="self-start text-xs font-semibold text-red-600 hover:underline"
+                    >
+                      Remove Video
+                    </button>
+                  </div>
+                )}
+                {videoNotice && (
+                  <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded">
+                    {videoNotice}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-1">
