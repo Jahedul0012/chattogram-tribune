@@ -7,14 +7,14 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'About Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
-    'Official profile of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Founder, Chief Editor & Digital Creator from Boalkhali, Chattogram, Bangladesh.',
+    'Official profile of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Founder, Chief Editor & Digital Creator.',
 };
 
 export default async function AboutPage() {
   const settings = await getSettings();
   const founderName = settings.founderName || 'Jahedul Islam Hridoy';
   const founderRole = settings.founderRole || 'Founder & Chief Editor';
-  const founderLocation = settings.founderLocation || 'Chattogram, Bangladesh';
+  const founderLocation = (settings.founderLocation || '').trim();
   const founderAvatar = (settings.founderAvatar || '').trim();
   const founderBio =
     settings.founderBio ||
@@ -83,10 +83,12 @@ export default async function AboutPage() {
                 জাহিদুল ইসলাম হৃদয়
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[var(--accent)]" />
-                  <span>{founderLocation}</span>
-                </span>
+                {founderLocation && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[var(--accent)]" />
+                    <span>{founderLocation}</span>
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5">
                   <Globe className="w-4 h-4 text-[var(--accent)]" />
                   <span>{settings.domain || 'jahedulislamhridoy.com'}</span>
