@@ -156,7 +156,8 @@ export default async function RootLayout({ children }) {
           (settings?.watermarkUrl || '/watermark.jpg') && (
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none fixed inset-0 z-30 flex items-center justify-center overflow-hidden"
+              style={{ height: '100lvh', transform: 'translate3d(0, 0, 0)' }}
+              className="pointer-events-none select-none fixed top-0 left-0 right-0 z-30 flex items-center justify-center overflow-hidden will-change-transform"
             >
               <img
                 src={settings?.watermarkUrl || '/watermark.jpg'}
