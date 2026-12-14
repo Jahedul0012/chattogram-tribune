@@ -208,9 +208,22 @@ export default async function ArticlePage({ params }) {
             {/* Copyright & DMCA Proof Box */}
             <div className="mt-8 p-4 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-xs text-slate-600 dark:text-slate-400">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+                <span className="inline-flex items-center gap-2 font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
                   <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
                   <span>Original Report &middot; DMCA Protected</span>
+                  <a
+                    href="https://www.dmca.com/Protection/Status.aspx?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+                    title="DMCA.com Protection Status"
+                    className="dmca-badge inline-flex items-center"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src="https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+                      alt="DMCA.com Protection Status"
+                      className="h-5 w-auto"
+                    />
+                  </a>
                 </span>
                 <Link href="/dmca" className="font-bold text-[var(--accent)] hover:underline">
                   Copyright &amp; DMCA Policy &rarr;
