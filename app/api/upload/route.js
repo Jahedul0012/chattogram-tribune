@@ -7,14 +7,37 @@ import { Media } from '@/lib/models';
 
 export const dynamic = 'force-dynamic';
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
-const ALLOWED_MIME_TYPES = new Set([
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_VIDEO_BYTES = 12 * 1024 * 1024; // 12 MB (fits safely inside MongoDB 16 MB BSON limit)
+
+const ALLOWED_IMAGE_MIMES = new Set([
   'image/jpeg',
   'image/jpg',
   'image/png',
   'image/webp',
   'image/gif',
 ]);
+
+const ALLOWED_VIDEO_MIMES = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'video/ogg',
+]);
+
+function inferMime(file) {
+  const raw = String(file.type || '').toLowerCase().trim();
+  if (raw) return raw;
+  const name = String(file.name || '').toLowerCase();
+  if (name.endsWith('.mp4')) return 'video/mp4';
+  if (name.endsWith('.webm')) return 'video/webm';
+  if (name.endsWith('.mov')) return 'video/quicktime';
+  if (name.endsWith('.ogv') || name.endsWith('.ogg')) return 'video/ogg';
+  if (name.endsWith('.png')) return 'image/png';
+  if (name.endsWith('.webp')) return 'image/webp';
+  if (name.endsWith('.gif')) return 'image/gif';
+  return 'image/jpeg';
+}
 
 export async function POST(request) {
   if (!isAdminAuthenticated()) {
@@ -26,46 +49,59 @@ export async function POST(request) {
     const file = formData.get('file');
 
     if (!file || typeof file === 'string') {
-      return NextResponse.json({ error: 'No image file provided.' }, { status: 400 });
+      return NextResponse.json({ error: 'No file provided.' }, { status: 400 });
     }
 
-    const mime = String(file.type || 'image/jpeg').toLowerCase();
-    if (mime && !ALLOWED_MIME_TYPES.has(mime)) {
+    const mime = inferMime(file);
+    const isImage = ALLOWED_IMAGE_MIMES.has(mime);
+    const isVideo = ALLOWED_VIDEO_MIMES.has(mime);
+
+    if (!isImage && !isVideo) {
       return NextResponse.json(
-        { error: 'Unsupported file type. Only JPG, PNG, WebP, and GIF images are allowed.' },
+        {
+          error:
+            'Unsupported file type. Allowed: JPG, PNG, WebP, GIF images or MP4, WebM, MOV videos.',
+        },
         { status: 400 }
       );
     }
 
     const bytes = await file.arrayBuffer();
-    if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+    const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+    if (bytes.byteLength > maxBytes) {
       return NextResponse.json(
-        { error: 'Image is too large. Maximum allowed size is 5 MB.' },
+        {
+          error: isVideo
+            ? 'Video is too large. Direct upload limit is 12 MB (for larger videos, paste a YouTube or direct video link).'
+            : 'Image is too large. Maximum allowed size is 5 MB.',
+        },
         { status: 413 }
       );
     }
 
     const buffer = Buffer.from(bytes);
 
-    // Primary reliable storage: MongoDB Media collection (avoids ImgBB fetch/503 failures)
+    // Primary reliable storage: MongoDB Media collection
     if (hasDatabase()) {
       await connectDB();
       const saved = await Media.create({
-        filename: String(file.name || 'upload.jpg').slice(0, 120),
-        mime: mime || 'image/jpeg',
+        filename: String(file.name || (isVideo ? 'video.mp4' : 'upload.jpg')).slice(0, 120),
+        mime,
         data: buffer,
       });
       return NextResponse.json({
         ok: true,
         url: `/api/media/${saved._id}`,
+        kind: isVideo ? 'video' : 'image',
+        mime,
         storage: 'mongodb',
-        message: 'Image uploaded successfully.',
+        message: isVideo ? 'Video uploaded successfully.' : 'Image uploaded successfully.',
       });
     }
 
-    // Secondary: ImgBB when no MongoDB is configured
+    // Secondary: ImgBB for images when no MongoDB is configured
     const apiKey = (process.env.IMGBB_API_KEY || '').trim();
-    if (apiKey) {
+    if (isImage && apiKey) {
       const base64Image = buffer.toString('base64');
       const imgbbForm = new URLSearchParams();
       imgbbForm.append('image', base64Image);
@@ -94,6 +130,8 @@ export async function POST(request) {
       return NextResponse.json({
         ok: true,
         url: json.data.url,
+        kind: 'image',
+        mime,
         storage: 'imgbb',
         message: 'Image uploaded to ImgBB successfully.',
       });
@@ -103,8 +141,9 @@ export async function POST(request) {
     const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
     await fs.mkdir(uploadsDir, { recursive: true });
 
-    const originalName = file.name || 'image.jpg';
-    const ext = path.extname(originalName).replace(/[^a-zA-Z0-9.]/g, '') || '.jpg';
+    const originalName = file.name || (isVideo ? 'video.mp4' : 'image.jpg');
+    const ext =
+      path.extname(originalName).replace(/[^a-zA-Z0-9.]/g, '') || (isVideo ? '.mp4' : '.jpg');
     const base = path
       .basename(originalName, path.extname(originalName))
       .toLowerCase()
@@ -118,12 +157,14 @@ export async function POST(request) {
     return NextResponse.json({
       ok: true,
       url: `/uploads/${filename}`,
+      kind: isVideo ? 'video' : 'image',
+      mime,
       storage: 'local',
-      message: 'Image saved locally to public/uploads/.',
+      message: isVideo ? 'Video saved locally.' : 'Image saved locally to public/uploads/.',
     });
   } catch (err) {
     return NextResponse.json(
-      { error: err.message || 'Image upload failed.' },
+      { error: err.message || 'Media upload failed.' },
       { status: 500 }
     );
   }
