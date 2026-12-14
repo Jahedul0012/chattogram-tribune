@@ -2,6 +2,7 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ThemeClientInit from '@/components/ThemeClientInit';
+import ContentProtection from '@/components/ContentProtection';
 import { getCategories, getSettings } from '@/lib/data';
 import { formatFullDate } from '@/lib/format';
 import { resolveThemeConfig } from '@/lib/themes';
@@ -132,14 +133,21 @@ export default async function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500..700&display=swap"
           rel="stylesheet"
         />
+        <meta
+          name="copyright"
+          content={`© ${new Date().getFullYear()} Jahedul Islam Hridoy (jahedulislamhridoy.com). All Rights Reserved. DMCA Protected.`}
+        />
+        <meta name="rights" content="All content protected under DMCA and Bangladesh Copyright Act" />
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" async />
       </head>
-      <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+      <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200 select-none">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
+        <ContentProtection siteName={settings?.siteName || 'Jahedul Islam Hridoy'} />
         {(settings?.watermarkMode || 'both') !== 'off' &&
           (settings?.watermarkMode === 'background' || (settings?.watermarkMode || 'both') === 'both') &&
           (settings?.watermarkUrl || '/watermark.jpg') && (
