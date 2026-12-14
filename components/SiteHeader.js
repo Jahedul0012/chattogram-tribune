@@ -113,6 +113,20 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
                 </Link>
               </nav>
 
+              <a
+                href="https://www.dmca.com/Protection/Status.aspx?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+                title="DMCA.com Protection Status"
+                className="dmca-badge inline-flex items-center"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+                  alt="DMCA.com Protection Status"
+                  className="h-[19px] w-auto"
+                />
+              </a>
+
               <button
                 type="button"
                 onClick={toggleColorMode}
