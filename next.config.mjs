@@ -15,6 +15,8 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' https: data: blob:",
+      "media-src 'self' https: blob:",
+      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
       "connect-src 'self' https:",
       "frame-ancestors 'none'",
       "base-uri 'self'",
