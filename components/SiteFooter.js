@@ -171,13 +171,28 @@ export default function SiteFooter({ settings, categories = [] }) {
 
       {/* Bottom Copyright Strip */}
       <div className="bg-[#05080F] text-slate-400 text-xs border-t border-slate-800/80">
-        <div className="max-w-newspaper mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <div className="max-w-newspaper mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p>
             &copy; {year} {settings?.siteName || 'Jahedul Islam Hridoy'} ({settings?.domain || 'jahedulislamhridoy.com'}). All rights reserved.
           </p>
-          <p className="text-slate-500">
-            {settings?.editorName || 'Jahedul Islam Hridoy'}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.dmca.com/Protection/Status.aspx?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+              title="DMCA.com Protection Status"
+              className="dmca-badge inline-flex items-center"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID=75f8e735-6d19-4ca9-bf0f-85ba55beff35"
+                alt="DMCA.com Protection Status"
+                className="h-6 w-auto"
+              />
+            </a>
+            <p className="text-slate-500">
+              {settings?.editorName || 'Jahedul Islam Hridoy'}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
