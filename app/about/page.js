@@ -79,7 +79,10 @@ export default async function AboutPage() {
               <h1 className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 {founderName}
               </h1>
-              <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+              <p
+                style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
+                className="text-lg sm:text-xl font-bold tracking-normal text-slate-700 dark:text-slate-200 mt-1"
+              >
                 জাহিদুল ইসলাম হৃদয়
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
