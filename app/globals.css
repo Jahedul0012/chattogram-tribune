@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', 'Noto Serif Bengali', 'Hind Siliguri', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
   --accent: #E11D2E;
   --accent-dark: #BE1221;
   --page-bg: #F8FAFC;

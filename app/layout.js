@@ -14,14 +14,13 @@ export const metadata = {
     template: '%s | Jahedul Islam Hridoy',
   },
   description:
-    'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, Founder & Chief Editor, and CSE Student at BGC Trust University Bangladesh from Boalkhali, Chattogram. Read articles, news, and updates at jahedulislamhridoy.com.',
+    'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, Founder & Chief Editor, and CSE Student at BGC Trust University Bangladesh. Read articles, news, and updates at jahedulislamhridoy.com.',
   keywords: [
     'Jahedul Islam Hridoy',
     'জাহিদুল ইসলাম হৃদয়',
     'jahedulislamhridoy',
     'jahedulislamhridoy.com',
-    'Jahedul Islam Hridoy Chattogram',
-    'Jahedul Islam Hridoy Boalkhali',
+    'Jahedul Islam Hridoy Bangladesh',
     'Jahedul Islam Hridoy BGC Trust University',
     'h4idoy',
   ],
@@ -37,13 +36,13 @@ export const metadata = {
     siteName: 'Jahedul Islam Hridoy',
     title: 'Jahedul Islam Hridoy — Official Website (জাহিদুল ইসলাম হৃদয়)',
     description:
-      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, CSE Student, and Independent Publisher from Chattogram, Bangladesh.',
+      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Digital Creator, CSE Student, and Independent Publisher from Bangladesh.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Jahedul Islam Hridoy — Official Website (জাহিদুল ইসলাম হৃদয়)',
     description:
-      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) from Chattogram, Bangladesh.',
+      'Official website of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Official Website & Digital Portal.',
   },
 };
 
@@ -100,11 +99,15 @@ export default async function RootLayout({ children }) {
       jobTitle: settings?.founderRole || 'Founder, Chief Editor & Digital Creator',
       description:
         settings?.founderBio ||
-        'Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) is a Digital Creator, Founder & Chief Editor, and CSE undergraduate at BGC Trust University Bangladesh from Boalkhali, Chattogram.',
-      homeLocation: {
-        '@type': 'Place',
-        name: settings?.founderLocation || 'Boalkhali, Chattogram, Bangladesh',
-      },
+        'Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) is a Digital Creator, Founder & Chief Editor, and CSE undergraduate at BGC Trust University Bangladesh.',
+      ...(settings?.founderLocation?.trim()
+        ? {
+            homeLocation: {
+              '@type': 'Place',
+              name: settings.founderLocation.trim(),
+            },
+          }
+        : {}),
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'BGC Trust University Bangladesh',
@@ -130,7 +133,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500..700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
         <meta

@@ -3,6 +3,7 @@ import { resolveThemeConfig } from '@/lib/themes';
 import LatestTicker from '@/components/LatestTicker';
 import HeroSection from '@/components/HeroSection';
 import AreaNewsWidget from '@/components/AreaNewsWidget';
+import FounderSpotlight from '@/components/FounderSpotlight';
 import SectionBlock from '@/components/SectionBlock';
 
 export const dynamic = 'force-dynamic';
@@ -62,6 +63,8 @@ export default async function HomePage() {
           categories={categories}
           showPortWidget={theme.showPortWidget}
         />
+
+        <FounderSpotlight settings={settings} />
 
         <AreaNewsWidget />
 
