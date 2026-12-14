@@ -50,6 +50,15 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function getYouTubeEmbedUrl(rawUrl = '') {
+  const url = String(rawUrl || '').trim();
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
+}
+
 export default async function ArticlePage({ params }) {
   const [article, categories, settings] = await Promise.all([
     getArticleBySlug(params.slug),
@@ -184,16 +193,6 @@ export default async function ArticlePage({ params }) {
                   priority
                   className="w-full h-full object-cover"
                 />
-                {(settings?.watermarkMode || 'both') !== 'off' &&
-                  (settings?.watermarkMode === 'images' || (settings?.watermarkMode || 'both') === 'both') &&
-                  (settings?.watermarkUrl || '/watermark.jpg') && (
-                    <img
-                      src={settings?.watermarkUrl || '/watermark.jpg'}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none select-none absolute bottom-3 left-3 w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover opacity-65 border border-white/25 shadow-md"
-                    />
-                  )}
                 <span className="pointer-events-none select-none absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white/90 text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-sm">
                   &copy; {siteName}
                 </span>
@@ -202,6 +201,32 @@ export default async function ArticlePage({ params }) {
                 {article.imageCaption || `${article.title} — ${siteName}`}
               </figcaption>
             </figure>
+
+            {article.videoUrl && (
+              <div className="mb-6">
+                <div className="relative w-full aspect-video overflow-hidden rounded-sm bg-black border border-slate-200 dark:border-slate-700 shadow-sm">
+                  {getYouTubeEmbedUrl(article.videoUrl) ? (
+                    <iframe
+                      src={getYouTubeEmbedUrl(article.videoUrl)}
+                      title={article.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                    />
+                  ) : (
+                    <video
+                      src={article.videoUrl}
+                      poster={article.featuredImage || undefined}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      controlsList="nodownload"
+                      className="w-full h-full object-contain bg-black"
+                    />
+                  )}
+                </div>
+              </div>
+            )}
 
             <ArticleBodyReader paragraphs={paragraphs} />
 
