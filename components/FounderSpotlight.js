@@ -45,7 +45,10 @@ export default function FounderSpotlight({ settings = {} }) {
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
             {founderName}{' '}
-            <span className="text-base sm:text-lg font-sans font-semibold text-slate-300">
+            <span
+              style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
+              className="text-lg sm:text-xl font-bold tracking-normal text-slate-200"
+            >
               (জাহিদুল ইসলাম হৃদয়)
             </span>
           </h2>
