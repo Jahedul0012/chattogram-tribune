@@ -39,6 +39,32 @@ function inferMime(file) {
   return 'image/jpeg';
 }
 
+function matchesMagicBytes(buf, mime) {
+  if (!buf || buf.length < 12) return false;
+  if (mime === 'image/jpeg' || mime === 'image/jpg') {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (mime === 'image/png') {
+    return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  }
+  if (mime === 'image/gif') {
+    return buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38;
+  }
+  if (mime === 'image/webp') {
+    return buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP';
+  }
+  if (mime === 'video/mp4' || mime === 'video/quicktime') {
+    return buf.toString('ascii', 4, 8) === 'ftyp';
+  }
+  if (mime === 'video/webm') {
+    return buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+  }
+  if (mime === 'video/ogg') {
+    return buf.toString('ascii', 0, 4) === 'OggS';
+  }
+  return false;
+}
+
 export async function POST(request) {
   if (!isAdminAuthenticated()) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
@@ -80,6 +106,12 @@ export async function POST(request) {
     }
 
     const buffer = Buffer.from(bytes);
+    if (!matchesMagicBytes(buffer, mime)) {
+      return NextResponse.json(
+        { error: 'Invalid or corrupted file signature. File content does not match declared type.' },
+        { status: 400 }
+      );
+    }
 
     // Primary reliable storage: MongoDB Media collection
     if (hasDatabase()) {
@@ -144,11 +176,12 @@ export async function POST(request) {
     const originalName = file.name || (isVideo ? 'video.mp4' : 'image.jpg');
     const ext =
       path.extname(originalName).replace(/[^a-zA-Z0-9.]/g, '') || (isVideo ? '.mp4' : '.jpg');
-    const base = path
-      .basename(originalName, path.extname(originalName))
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .slice(0, 40);
+    const base =
+      path
+        .basename(originalName, path.extname(originalName))
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .slice(0, 40);
     const filename = `${Date.now()}-${base || 'upload'}${ext}`;
     const fullPath = path.join(uploadsDir, filename);
 
