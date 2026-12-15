@@ -101,6 +101,9 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
                 <Link href="/about" className="hover:text-white transition-colors">
                   About Me
                 </Link>
+                <Link href="/portfolio" className="text-[var(--accent)] font-semibold hover:text-white transition-colors">
+                  Portfolio
+                </Link>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact
                 </Link>
@@ -402,4 +405,4 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
       )}
     </>
   );
-}
+                    }
