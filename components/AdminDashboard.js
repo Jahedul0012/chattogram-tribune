@@ -74,6 +74,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const [tab, setTab] = useState('articles');
   const [articles, setArticles] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [portfolioProjects, setPortfolioProjects] = useState([]);
   const [settings, setSettings] = useState({});
   const [loadingData, setLoadingData] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -89,6 +90,18 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const [avatarNotice, setAvatarNotice] = useState('');
 
   const [catForm, setCatForm] = useState({ name: '', slug: '', description: '', order: 15 });
+  const [projForm, setProjForm] = useState({
+    _id: '',
+    title: '',
+    category: 'Web & Tools',
+    description: '',
+    screenshotUrl: '',
+    liveUrl: '',
+    githubUrl: '',
+    techStack: '',
+    order: 0,
+  });
+  const [projUploading, setProjUploading] = useState(false);
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
 
   const notify = (type, text) => {
@@ -101,10 +114,11 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const loadAll = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [artRes, catRes, setRes] = await Promise.all([
+      const [artRes, catRes, setRes, portRes] = await Promise.all([
         fetch('/api/articles?all=1', { cache: 'no-store' }),
         fetch('/api/categories', { cache: 'no-store' }),
         fetch('/api/settings', { cache: 'no-store' }),
+        fetch('/api/portfolio', { cache: 'no-store' }),
       ]);
       if (artRes.ok) {
         const d = await artRes.json();
@@ -118,6 +132,10 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       if (setRes.ok) {
         const d = await setRes.json();
         setSettings(d.settings || {});
+      }
+      if (portRes.ok) {
+        const d = await portRes.json();
+        setPortfolioProjects(d.projects || []);
       }
     } finally {
       setLoadingData(false);
@@ -538,6 +556,18 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
         >
           <Settings className="w-4 h-4" />
           <span>Site Settings</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('portfolio')}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded transition-colors ${
+            tab === 'portfolio'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }`}
+        >
+          <FolderPlus className="w-4 h-4" />
+          <span>Portfolio ({portfolioProjects.length})</span>
         </button>
       </div>
 
@@ -1306,6 +1336,273 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
             <span>{savingSettings ? 'Saving...' : 'Save Settings'}</span>
           </button>
         </form>
+      )}
+
+      {/* PORTFOLIO TAB */}
+      {tab === 'portfolio' && (
+        <div className="space-y-6">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const method = projForm._id ? 'PUT' : 'POST';
+              const res = await fetch('/api/portfolio', {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(projForm),
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                notify('error', data.error || 'Could not save project.');
+                return;
+              }
+              notify('success', projForm._id ? 'Project updated.' : 'Project added to Portfolio.');
+              setProjForm({
+                _id: '',
+                title: '',
+                category: 'Web & Tools',
+                description: '',
+                screenshotUrl: '',
+                liveUrl: '',
+                githubUrl: '',
+                techStack: '',
+                order: 0,
+              });
+              await loadAll();
+              router.refresh();
+            }}
+            className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
+                {projForm._id ? 'Edit Portfolio Project' : 'Add Project / Tool to Portfolio'}
+              </h3>
+              <Link
+                href="/portfolio"
+                target="_blank"
+                className="text-xs font-bold text-[var(--accent)] hover:underline"
+              >
+                View /portfolio &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Project / Tool Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={projForm.title}
+                  onChange={(e) => setProjForm({ ...projForm, title: e.target.value })}
+                  placeholder="e.g. Auto State Maker"
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Category
+                </label>
+                <input
+                  type="text"
+                  value={projForm.category}
+                  onChange={(e) => setProjForm({ ...projForm, category: e.target.value })}
+                  placeholder="Web Platform, Automation Tool, etc."
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Description *
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={projForm.description}
+                onChange={(e) => setProjForm({ ...projForm, description: e.target.value })}
+                placeholder="Describe what this tool or project does..."
+                className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Screenshot Image
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={projForm.screenshotUrl}
+                    onChange={(e) => setProjForm({ ...projForm, screenshotUrl: e.target.value })}
+                    placeholder="Upload screenshot or paste URL"
+                    className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                  />
+                  <label className="inline-flex items-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-[var(--accent)] text-white text-xs font-bold px-3.5 py-2 rounded cursor-pointer shrink-0 transition-colors">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{projUploading ? '...' : 'Upload'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setProjUploading(true);
+                        try {
+                          const fd = new FormData();
+                          fd.append('file', file);
+                          const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                          const data = await res.json();
+                          if (res.ok && data.url) {
+                            setProjForm((prev) => ({ ...prev, screenshotUrl: data.url }));
+                            notify('success', 'Screenshot uploaded.');
+                          } else {
+                            notify('error', data.error || 'Screenshot upload failed.');
+                          }
+                        } finally {
+                          setProjUploading(false);
+                          e.target.value = '';
+                        }
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Tech Stack (comma separated)
+                </label>
+                <input
+                  type="text"
+                  value={projForm.techStack}
+                  onChange={(e) => setProjForm({ ...projForm, techStack: e.target.value })}
+                  placeholder="Next.js, JavaScript, MongoDB"
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Live URL (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={projForm.liveUrl}
+                  onChange={(e) => setProjForm({ ...projForm, liveUrl: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  GitHub / Source URL (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={projForm.githubUrl}
+                  onChange={(e) => setProjForm({ ...projForm, githubUrl: e.target.value })}
+                  placeholder="https://github.com/..."
+                  className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded"
+              >
+                <Save className="w-4 h-4" />
+                <span>{projForm._id ? 'Update Project' : 'Save Project'}</span>
+              </button>
+              {projForm._id && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProjForm({
+                      _id: '',
+                      title: '',
+                      category: 'Web & Tools',
+                      description: '',
+                      screenshotUrl: '',
+                      liveUrl: '',
+                      githubUrl: '',
+                      techStack: '',
+                      order: 0,
+                    })
+                  }
+                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline"
+                >
+                  Cancel Edit
+                </button>
+              )}
+            </div>
+          </form>
+
+          {portfolioProjects.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {portfolioProjects.map((p) => (
+                <div
+                  key={p._id}
+                  className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 flex gap-4 items-start"
+                >
+                  {p.screenshotUrl && (
+                    <img
+                      src={p.screenshotUrl}
+                      alt={p.title}
+                      className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-slate-700 shrink-0"
+                    />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                      {p.category}
+                    </span>
+                    <h4 className="font-serif font-bold text-slate-900 dark:text-white truncate">
+                      {p.title}
+                    </h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-0.5">
+                      {p.description}
+                    </p>
+                    <div className="mt-2 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setProjForm({ ...p })}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[var(--accent)]"
+                      >
+                        <Pencil className="w-3 h-3" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!window.confirm('Delete this project?')) return;
+                          const res = await fetch(
+                            `/api/portfolio?id=${encodeURIComponent(p._id)}`,
+                            { method: 'DELETE' }
+                          );
+                          if (res.ok) {
+                            notify('success', 'Project deleted.');
+                            await loadAll();
+                            router.refresh();
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
