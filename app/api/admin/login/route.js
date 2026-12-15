@@ -17,8 +17,19 @@ if (!globalRate._ctLoginAttempts) {
 }
 
 function getClientIp(request) {
+  const cfIp = (request.headers.get('cf-connecting-ip') || '').trim();
+  if (cfIp) return cfIp;
+  const realIp = (request.headers.get('x-real-ip') || '').trim();
+  if (realIp) return realIp;
   const fwd = request.headers.get('x-forwarded-for') || request.headers.get('x-nf-client-connection-ip') || '';
   return fwd.split(',')[0].trim() || 'unknown';
+}
+
+function pruneExpiredAttempts(now) {
+  if (globalRate._ctLoginAttempts.size < 200) return;
+  for (const [k, v] of globalRate._ctLoginAttempts.entries()) {
+    if (now > v.resetAt) globalRate._ctLoginAttempts.delete(k);
+  }
 }
 
 function checkRateLimit(ip) {
@@ -36,6 +47,7 @@ function checkRateLimit(ip) {
 
 function recordFailure(ip) {
   const now = Date.now();
+  pruneExpiredAttempts(now);
   const record = globalRate._ctLoginAttempts.get(ip);
   if (!record || now > record.resetAt) {
     globalRate._ctLoginAttempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
