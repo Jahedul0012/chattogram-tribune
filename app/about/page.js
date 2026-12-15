@@ -112,6 +112,12 @@ export default async function AboutPage() {
             {/* Social & Contact Buttons */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-[var(--accent)] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded transition-colors"
+              >
+                <span>View Portfolio</span>
+              </Link>
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded transition-colors"
               >
