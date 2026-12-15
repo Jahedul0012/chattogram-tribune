@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(_request, { params }) {
   try {
     const article = await getArticleById(params.id);
-    if (!article) {
+    if (!article || (article.status === 'draft' && !isAdminAuthenticated())) {
       return NextResponse.json({ error: 'Article not found.' }, { status: 404 });
     }
     return NextResponse.json({ article });
