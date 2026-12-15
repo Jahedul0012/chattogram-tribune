@@ -121,7 +121,7 @@ export default async function ArticlePage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <ReadingProgress />
       <ContentProtection canonicalUrl={canonicalUrl} siteName={siteName} />
