@@ -144,7 +144,7 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
         <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" async />
       </head>
