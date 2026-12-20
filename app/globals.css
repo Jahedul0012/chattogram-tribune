@@ -158,14 +158,14 @@ html.dark .pf-dot-grid {
   animation-play-state: paused;
 }
 
-/* Calm, subtle luxury motion (no excessive bounce) */
+/* Smooth visible floating motion for service pills */
 @keyframes pf-float-slow {
   0%,
   100% {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, -13px, 0);
   }
 }
 
@@ -175,7 +175,7 @@ html.dark .pf-dot-grid {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, 4px, 0);
+    transform: translate3d(0, 11px, 0);
   }
 }
 
@@ -183,21 +183,21 @@ html.dark .pf-dot-grid {
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.35;
+    opacity: 0.45;
   }
   50% {
-    transform: scale(1.03);
-    opacity: 0.55;
+    transform: scale(1.08);
+    opacity: 0.8;
   }
 }
 
 .pf-float-slow {
-  animation: pf-float-slow 7s ease-in-out infinite;
+  animation: pf-float-slow 3.6s ease-in-out infinite;
   will-change: transform;
 }
 
 .pf-float-alt {
-  animation: pf-float-alt 8s ease-in-out infinite;
+  animation: pf-float-alt 4.2s ease-in-out infinite;
   will-change: transform;
 }
 
