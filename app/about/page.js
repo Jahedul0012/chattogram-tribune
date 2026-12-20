@@ -1,15 +1,4 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Award,
-  ChevronRight,
-  ExternalLink,
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
 import { getSettings } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
@@ -28,158 +17,111 @@ export default async function AboutPage() {
   const founderAvatar = (settings.founderAvatar || '').trim();
   const founderBio =
     settings.founderBio ||
-    'Jahedul Islam Hridoy is the Founder and Chief Editor of jahedulislamhridoy.com, a Digital Creator, and a CSE student.';
-
-  const initials = founderName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('');
+    'Jahedul Islam Hridoy is the Founder and Chief Editor of jahedulislamhridoy.com, a Digital Creator, and a CSE undergraduate.';
 
   return (
-    <div style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}>
-      <section className="pf-dot-grid border-b border-slate-200/80 dark:border-slate-800 py-10 sm:py-16">
-        <div className="max-w-5xl mx-auto px-4">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-6"
-          >
-            <Link href="/" className="hover:text-[#0055FF] font-semibold">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-900 dark:text-slate-100 font-bold">About Me</span>
-          </nav>
+    <div className="bg-[#F6F4EF] dark:bg-[#0C0C0E] text-[#111111] dark:text-[#F4F3EF]">
+      <div className="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+        <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] border-b border-zinc-900 dark:border-zinc-700 pb-3 mb-8">
+          PROFILE // OFFICIAL BIOGRAPHY
+        </p>
 
-          {/* Modern Probfly-Style Profile Card */}
-          <div className="rounded-[2rem] overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-xl">
-            <div className="h-32 sm:h-40 bg-gradient-to-r from-[#000422] via-[#0B1B59] to-[#000422] relative">
-              <div className="absolute inset-x-0 bottom-0 h-1 bg-[#0055FF]" />
-              <div className="absolute top-4 right-5 hidden sm:inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 text-white text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-                <span>Official Verified Profile</span>
+        {/* Asymmetric Editorial Bio Header */}
+        <section className="border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-6 sm:p-10 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-zinc-300 dark:border-zinc-800">
+            <div className="md:col-span-4">
+              <div className="aspect-square w-full max-w-[240px] border-2 border-zinc-900 dark:border-zinc-700 bg-zinc-900 overflow-hidden shadow-[5px_5px_0px_#111111] dark:shadow-[5px_5px_0px_#B91C1C]">
+                {founderAvatar ? (
+                  <img
+                    src={founderAvatar}
+                    alt={founderName}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center font-serif text-5xl font-bold text-white">
+                    JH
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="px-6 sm:px-10 pb-8">
-              <div className="flex flex-col sm:flex-row sm:items-start gap-6 mb-6">
-                <div className="-mt-16 sm:-mt-20 relative z-10 pf-float-slow shrink-0">
-                  <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl border-4 border-white dark:border-[#111827] bg-slate-900 shadow-2xl overflow-hidden flex items-center justify-center">
-                    {founderAvatar ? (
-                      <img
-                        src={founderAvatar}
-                        alt={founderName}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="font-black text-4xl sm:text-5xl text-white">
-                        {initials || 'JH'}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="pt-1 sm:pt-4 flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-[#0055FF] mb-1">
-                    <Award className="w-3.5 h-3.5" />
-                    <span>{founderRole}</span>
-                  </div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    {founderName}
-                  </h1>
-                  <p
-                    style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
-                    className="text-lg sm:text-xl font-bold tracking-normal text-slate-700 dark:text-slate-200 mt-1"
-                  >
-                    জাহিদুল ইসলাম হৃদয়
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                    {founderLocation && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-[#0055FF]" />
-                        <span>{founderLocation}</span>
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1.5">
-                      <Globe className="w-4 h-4 text-[#0055FF]" />
-                      <span>{settings.domain || 'jahedulislamhridoy.com'}</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="border-t border-slate-200 dark:border-slate-800 pt-6">
-                <h2 className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-3">
-                  About Me
-                </h2>
-                <p className="text-base sm:text-lg leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
-                  {founderBio}
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/portfolio"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 shadow-md shadow-blue-600/20 transition-all"
-                  >
-                    <span>View Work Proof &amp; Portfolio</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-[#0055FF] text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 transition-all"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Contact Me</span>
-                  </Link>
-                  {settings.facebookUrl && settings.facebookUrl !== 'https://facebook.com' && (
-                    <a
-                      href={settings.facebookUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0055FF] text-slate-800 dark:text-slate-200 hover:text-[#0055FF] text-xs font-extrabold uppercase tracking-wider px-4 py-3 transition-colors"
-                    >
-                      <span>Facebook</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="pf-card-lift rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
-              Official Desk
-            </h3>
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-              {settings.editorName}
-            </p>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{settings.address}</p>
-          </div>
-          <div className="pf-card-lift rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
-              Direct Contact
-            </h3>
-            <p className="text-sm text-slate-700 dark:text-slate-300 inline-flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#0055FF]" />
-              <span>{settings.email}</span>
-            </p>
-            {settings.phone && !String(settings.phone).includes('0000000') && (
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#0055FF]" />
-                <span>{settings.phone}</span>
+            <div className="md:col-span-8">
+              <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.16em] text-[#B91C1C]">
+                {founderRole}
               </p>
+              <h1 className="mt-1 font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+                {founderName}
+              </h1>
+              <p
+                style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
+                className="text-xl font-bold tracking-normal text-zinc-700 dark:text-zinc-300 mt-1"
+              >
+                জাহিদুল ইসলাম হৃদয়
+              </p>
+
+              <p className="mt-4 font-mono-ed text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                {settings.domain || 'jahedulislamhridoy.com'}
+                {founderLocation ? `  /  ${founderLocation}` : ''}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/portfolio"
+                  className="bg-[#111111] dark:bg-[#F4F3EF] text-[#F6F4EF] dark:text-[#111111] hover:bg-[#B91C1C] dark:hover:bg-[#B91C1C] dark:hover:text-white border border-[#111111] dark:border-[#F4F3EF] font-mono-ed text-xs font-bold uppercase tracking-[0.15em] px-5 py-3 transition-colors"
+                >
+                  Work Proof &amp; Portfolio
+                </Link>
+                <Link
+                  href="/contact"
+                  className="border border-zinc-900 dark:border-zinc-500 hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-900 font-mono-ed text-xs font-bold uppercase tracking-[0.15em] px-5 py-3 transition-colors"
+                >
+                  Contact Desk
+                </Link>
+                {settings.facebookUrl && settings.facebookUrl !== 'https://facebook.com' && (
+                  <a
+                    href={settings.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] text-[#B91C1C] underline underline-offset-4"
+                  >
+                    Official Facebook
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-8">
+            <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-3">
+              01 — BACKGROUND &amp; FOCUS
+            </p>
+            <p className="text-base sm:text-lg leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line">
+              {founderBio}
+            </p>
+          </div>
+        </section>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-6">
+            <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.18em] text-[#B91C1C] mb-2">
+              OFFICIAL DESK
+            </p>
+            <p className="font-serif text-xl font-bold">{settings.editorName}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{settings.address}</p>
+          </div>
+          <div className="border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-6">
+            <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.18em] text-[#B91C1C] mb-2">
+              DIRECT CONTACT &amp; RIGHTS
+            </p>
+            <p className="text-sm font-semibold">{settings.email}</p>
+            {settings.phone && !String(settings.phone).includes('0000000') && (
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{settings.phone}</p>
             )}
             <Link
               href="/dmca"
-              className="inline-block mt-3 text-xs font-extrabold uppercase tracking-wider text-[#0055FF] hover:underline"
+              className="inline-block mt-3 font-mono-ed text-xs font-bold uppercase tracking-wider text-[#B91C1C] underline underline-offset-4"
             >
-              Copyright &amp; DMCA Policy &rarr;
+              Copyright &amp; DMCA Policy
             </Link>
           </div>
         </div>
