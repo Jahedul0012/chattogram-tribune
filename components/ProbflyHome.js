@@ -1,0 +1,770 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Code2,
+  Cpu,
+  Globe,
+  Layers,
+  MessageSquare,
+  Minus,
+  Newspaper,
+  Plus,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Zap,
+} from 'lucide-react';
+import NewsImage from './NewsImage';
+
+const FLOATING_TAGS_LEFT = [
+  'ACCOUNT RECOVERY',
+  'BRAND PROTECTION',
+  'DMCA SECURITY',
+  'VERIFICATION SUPPORT',
+];
+
+const FLOATING_TAGS_RIGHT = [
+  'WEB & AUTOMATION',
+  'CUSTOM TOOLS',
+  'DIGITAL CREATION',
+  'INDEPENDENT MEDIA',
+];
+
+const SERVICES = [
+  {
+    num: '01',
+    title: 'Web, Software & Automation',
+    subtitle: 'Modern full-stack web apps, custom portals, and cloud-deployed tools.',
+    desc: 'From high-speed Next.js platforms and MongoDB backends to custom admin studios, Cloudflare security, and automated web workflows built for real-world performance.',
+    tags: ['Next.js & React', 'MongoDB & APIs', 'Cloudflare Security', 'Automation Tools'],
+    bg: 'bg-[#DCEBFF] text-[#0B1221]',
+    pill: 'bg-[#0055FF] text-white',
+    href: '/portfolio',
+    cta: 'Explore Projects',
+    icon: Code2,
+  },
+  {
+    num: '02',
+    title: 'Social Media Security & Recovery Support',
+    subtitle: 'Guiding creators and individuals through official protection channels.',
+    desc: 'Helping people secure compromised social accounts, strengthen two-factor security, and navigate official platform recovery and impersonation reporting workflows.',
+    tags: ['Account Security', 'Official Appeals', 'Impersonation Help', 'Profile Hardening'],
+    bg: 'bg-[#D9F8E5] text-[#0B1F16]',
+    pill: 'bg-[#059669] text-white',
+    href: '/contact',
+    cta: 'Get Support',
+    icon: ShieldCheck,
+  },
+  {
+    num: '03',
+    title: 'Brand Protection & Content Rights',
+    subtitle: 'Keep your original media, identity, and digital publishing protected.',
+    desc: 'Implementing site-wide watermarking, hotlink protection, DMCA ownership proofs, canonical metadata, and structured schema so your original work stays verifiable.',
+    tags: ['DMCA Policy & Proofs', 'Hotlink Shield', 'SEO Canonical', 'Anti-Scrape'],
+    bg: 'bg-[#FEF3C7] text-[#261805]',
+    pill: 'bg-[#D97706] text-white',
+    href: '/dmca',
+    cta: 'View DMCA Policy',
+    icon: Shield,
+  },
+  {
+    num: '04',
+    title: 'Digital Creation & Community Growth',
+    subtitle: 'Engaging storytelling, short-form video, and 26K+ social reach.',
+    desc: 'Building authentic digital presence through high-impact reels, personal brand positioning, visual design, and audience engagement across Facebook and the web.',
+    tags: ['26K+ Audience', 'Short-Form Reels', 'Visual Identity', 'Personal Branding'],
+    bg: 'bg-[#EDE9FE] text-[#1A103D]',
+    pill: 'bg-[#6D28D9] text-white',
+    href: 'https://www.facebook.com/h4idoy',
+    external: true,
+    cta: 'Follow on Facebook',
+    icon: Sparkles,
+  },
+  {
+    num: '05',
+    title: 'Custom Tools & Productivity Utilities',
+    subtitle: 'Purpose-built utilities like Auto State Maker and web dashboards.',
+    desc: 'Designing lightweight, fast digital utilities and web-based tools that simplify repetitive tasks with clean interfaces and reliable output.',
+    tags: ['Auto State Maker', 'Web Utilities', 'Fast UI', 'Custom Workflows'],
+    bg: 'bg-[#FFE4E6] text-[#2A0A12]',
+    pill: 'bg-[#E11D48] text-white',
+    href: '/portfolio',
+    cta: 'See Tools Showcase',
+    icon: Cpu,
+  },
+  {
+    num: '06',
+    title: 'Independent Digital News & Media',
+    subtitle: 'Original reporting, articles, photo & video stories on jahedulislamhridoy.com.',
+    desc: 'Running an independent digital publication covering national affairs, technology, trade, and stories that matter — complete with live video streaming and archive.',
+    tags: ['Live Articles', 'Video Reports', 'E-Paper', 'Verified Publisher'],
+    bg: 'bg-[#E0F2FE] text-[#082032]',
+    pill: 'bg-[#0284C7] text-white',
+    href: '/news',
+    cta: 'Open News Portal',
+    icon: Newspaper,
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What services and projects does Jahedul Islam Hridoy work on?',
+    a: 'I build modern web platforms (Next.js, React, MongoDB), custom productivity tools, personal brand websites, and provide official social media security & account recovery guidance alongside digital content creation.',
+  },
+  {
+    q: 'Where can I see your tools, websites, and project screenshots?',
+    a: 'You can visit the dedicated Portfolio page (/portfolio) to browse screenshots, descriptions, tech stacks, and live links for all featured projects and tools.',
+  },
+  {
+    q: 'Where are all the news articles and blog posts located?',
+    a: 'The latest articles appear right below in the Journal section, and the complete news portal with every category and E-Paper is available anytime at /news.',
+  },
+  {
+    q: 'How can I contact you for a project or collaboration?',
+    a: 'Click "Talk to Me" in the floating menu to open the Contact page (/contact), or reach out directly via my official Facebook profile (facebook.com/h4idoy).',
+  },
+  {
+    q: 'Is all content on jahedulislamhridoy.com DMCA protected?',
+    a: 'Yes. Every page is protected with official DMCA tracking, canonical ownership schema, Cloudflare anti-scrape & hotlink shields, and transparent copyright policies (/dmca).',
+  },
+];
+
+const MARQUEE_ITEMS = [
+  'WEB & AUTOMATION',
+  'ACCOUNT SECURITY SUPPORT',
+  'CUSTOM TOOLS',
+  'DIGITAL CREATION',
+  'BRAND PROTECTION',
+  'NEXT.JS & CLOUD',
+  'DMCA COMPLIANCE',
+  'INDEPENDENT MEDIA',
+];
+
+export default function ProbflyHome({ settings = {}, latestArticles = [], projects = [] }) {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  const founderName = settings?.founderName || 'Jahedul Islam Hridoy';
+  const founderAvatar = (settings?.founderAvatar || '').trim();
+  const facebookUrl =
+    settings?.facebookUrl && settings.facebookUrl !== 'https://facebook.com'
+      ? settings.facebookUrl
+      : 'https://www.facebook.com/h4idoy';
+
+  const journalPosts = (latestArticles || []).slice(0, 6);
+
+  return (
+    <div
+      style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+      className="relative pb-24"
+    >
+      {/* 1. HERO SECTION (Probfly-inspired dot-grid + sky-blue aura + floating service tags) */}
+      <section className="pf-dot-grid relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <div className="max-w-newspaper mx-auto px-4 text-center relative z-10">
+          {/* Social Proof Pill */}
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-[#0055FF] transition-colors mb-6"
+          >
+            <BadgeCheck className="w-4 h-4 text-[#0055FF]" />
+            <span>Verified Creator</span>
+            <span className="text-slate-300 dark:text-slate-600">|</span>
+            <span className="inline-flex items-center gap-0.5 text-amber-500">
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+            </span>
+            <span className="font-bold text-slate-900 dark:text-white">26K+ Followers</span>
+          </a>
+
+          {/* Headline */}
+          <h1 className="text-4xl sm:text-6xl md:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#050A1F] dark:text-white max-w-4xl mx-auto">
+            protect.{' '}
+            <span className="inline-flex items-center justify-center align-middle mx-1 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#0055FF] text-white shadow-lg shadow-blue-600/30">
+              <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
+            </span>{' '}
+            grow. <span className="text-[#0055FF]">automate.</span>
+          </h1>
+
+          <p className="mt-4 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            Digital Trust, Web Engineering &amp; Creative Technology by{' '}
+            <strong className="text-slate-900 dark:text-white">{founderName}</strong>{' '}
+            <span
+              style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
+              className="font-bold tracking-normal text-[#0055FF] dark:text-blue-400"
+            >
+              (জাহিদুল ইসলাম হৃদয়)
+            </span>
+          </p>
+
+          {/* Hero CTA Pills */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 shadow-lg shadow-blue-600/25 transition-all"
+            >
+              <span>Talk to Me</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-all"
+            >
+              <span>Explore Portfolio</span>
+              <ArrowUpRight className="w-4 h-4 text-[#0055FF]" />
+            </Link>
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-3.5 transition-all"
+            >
+              <Newspaper className="w-4 h-4" />
+              <span>News Portal</span>
+            </Link>
+          </div>
+
+          {/* Portrait + Floating Service Tags Stage */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 max-w-5xl mx-auto">
+            {/* Left Floating Tags */}
+            <div className="hidden lg:flex flex-col items-end gap-3 lg:col-span-4">
+              {FLOATING_TAGS_LEFT.map((tag, i) => (
+                <span
+                  key={tag}
+                  style={{ marginRight: `${(i % 2) * 24}px` }}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-sm"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Center Portrait Showcase */}
+            <div className="lg:col-span-4 flex flex-col items-center">
+              <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/25 via-sky-200/40 to-transparent dark:from-[#0055FF]/40 dark:via-blue-900/20">
+                <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
+                  {founderAvatar ? (
+                    <img
+                      src={founderAvatar}
+                      alt={founderName}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
+                      JH
+                    </div>
+                  )}
+                </div>
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F] text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-lg border border-blue-500/40 inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Available for Projects</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Floating Tags */}
+            <div className="hidden lg:flex flex-col items-start gap-3 lg:col-span-4">
+              {FLOATING_TAGS_RIGHT.map((tag, i) => (
+                <span
+                  key={tag}
+                  style={{ marginLeft: `${(i % 2) * 24}px` }}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-sm"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Mobile Tags Row */}
+            <div className="flex lg:hidden flex-wrap justify-center gap-2 mt-4">
+              {[...FLOATING_TAGS_LEFT, ...FLOATING_TAGS_RIGHT].slice(0, 6).map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-200 shadow-sm"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. MISSION / TRUST STRIP */}
+      <section className="bg-white dark:bg-[#0B0F19] py-14 sm:py-20 border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+            <span>Supporting People. Building Digital Brands.</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+            Combining Computer Science, Digital Media, and Practical Security to Build Trusted Online
+            Platforms.
+          </h2>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+            {[
+              'CSE · BGC Trust University',
+              '26K+ Facebook Community',
+              'DMCA.com Protected Portal',
+              'Cloudflare & Railway Cloud',
+            ].map((item) => (
+              <span
+                key={item}
+                className="rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-300"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. DEEP MIDNIGHT NAVY STICKY STACKING SERVICE CARDS (#services) */}
+      <section id="services" className="bg-[#000422] text-white py-16 sm:py-24 relative">
+        <div className="max-w-newspaper mx-auto px-4">
+          <div className="max-w-3xl mb-12">
+            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-400 mb-3">
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
+              <span>What I Do</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Protect Your Presence. Grow and Automate Your Digital World.
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {SERVICES.map((svc, idx) => {
+              const Icon = svc.icon;
+              return (
+                <div
+                  key={svc.num}
+                  style={{ top: `${72 + idx * 18}px` }}
+                  className={`md:sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/5 transition-transform ${svc.bg}`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-8">
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="text-xs font-extrabold tracking-widest uppercase opacity-60">
+                          Service {svc.num}
+                        </span>
+                        <span className="h-px w-8 bg-current opacity-25" />
+                      </div>
+                      <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        {svc.title}
+                      </h3>
+                      <p className="mt-2 text-sm sm:text-base font-semibold opacity-80">
+                        {svc.subtitle}
+                      </p>
+                      <p className="mt-3 text-sm sm:text-base opacity-80 leading-relaxed max-w-2xl">
+                        {svc.desc}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {svc.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full bg-white/75 backdrop-blur px-3 py-1 text-xs font-bold text-slate-900"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-6">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/80 shadow-md flex items-center justify-center text-slate-900">
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10" />
+                      </div>
+
+                      {svc.external ? (
+                        <a
+                          href={svc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider shadow-md hover:opacity-90 transition-opacity ${svc.pill}`}
+                        >
+                          <span>{svc.cta}</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={svc.href}
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider shadow-md hover:opacity-90 transition-opacity ${svc.pill}`}
+                        >
+                          <span>{svc.cta}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. BENTO GRID: WHY WORK WITH ME */}
+      <section className="bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-newspaper mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>One Connected Approach</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Different Skills. One Focused Creator.
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
+            >
+              <span>About Jahedul</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div className="md:col-span-7 rounded-3xl bg-[#F0F6FF] dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-6 sm:p-8">
+              <Zap className="w-8 h-8 text-[#0055FF] mb-4" />
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+                End-to-End Execution Without Agencies Slowing You Down
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                From designing clean interfaces and writing full-stack Next.js code to configuring
+                Cloudflare DNS, SSL, and DMCA protection — everything is delivered directly, fast,
+                and reliably.
+              </p>
+            </div>
+            <div className="md:col-span-5 rounded-3xl bg-[#000422] text-white p-6 sm:p-8 flex flex-col justify-between">
+              <Layers className="w-8 h-8 text-blue-400 mb-4" />
+              <div>
+                <h3 className="text-xl font-extrabold mb-2">Core Stack &amp; Focus</h3>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {['Design', 'Development', 'Protection', 'Automation', 'Media', 'Cloud'].map(
+                    (s) => (
+                      <span
+                        key={s}
+                        className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold"
+                      >
+                        {s}
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="md:col-span-5 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+              <ShieldCheck className="w-8 h-8 text-emerald-600 mb-3" />
+              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+                Security-Hardened Architecture
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Built with strict CSP headers, Cloudflare WAF/Bot Fight Mode, timing-safe auth, and
+                magic-byte verified uploads.
+              </p>
+            </div>
+            <div className="md:col-span-7 rounded-3xl bg-[#F5F3FF] dark:bg-slate-900 border border-violet-100 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <Globe className="w-8 h-8 text-violet-600 mb-3" />
+                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-1.5">
+                  Explore Featured Tools &amp; Screenshots
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  Browse my live portfolio of custom tools, web apps, and utilities.
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold uppercase tracking-wider px-5 py-3 shrink-0 hover:bg-[#0055FF] dark:hover:bg-[#0055FF] dark:hover:text-white transition-colors"
+              >
+                <span>Open Portfolio</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. PORTFOLIO PREVIEW (If projects added in /admin) */}
+      {projects.length > 0 && (
+        <section className="bg-slate-50 dark:bg-[#090D16] py-16 border-b border-slate-200/70 dark:border-slate-800">
+          <div className="max-w-newspaper mx-auto px-4">
+            <div className="flex items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                  <span>Featured Work</span>
+                </div>
+                <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                  Tools &amp; Projects Showcase
+                </h2>
+              </div>
+              <Link
+                href="/portfolio"
+                className="text-xs font-extrabold uppercase tracking-wider text-[#0055FF] hover:underline"
+              >
+                View All &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {projects.slice(0, 3).map((proj) => (
+                <div
+                  key={proj._id}
+                  className="rounded-2xl overflow-hidden bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col"
+                >
+                  {proj.screenshotUrl && (
+                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                      <img
+                        src={proj.screenshotUrl}
+                        alt={proj.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="p-5 flex-1 flex flex-col">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0055FF]">
+                      {proj.category}
+                    </span>
+                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                      {proj.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2 flex-1">
+                      {proj.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 6. THE JOURNAL — LATEST LIVE ARTICLES FROM MONGODB */}
+      {journalPosts.length > 0 && (
+        <section
+          id="journal"
+          className="bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
+        >
+          <div className="max-w-newspaper mx-auto px-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                  <span>The Journal &amp; News</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Latest Reports, Updates &amp; Stories.
+                </h2>
+              </div>
+              <Link
+                href="/news"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0055FF] text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
+              >
+                <span>Open Full News Portal</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#0055FF]" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {journalPosts.map((art) => (
+                <Link
+                  key={art._id}
+                  href={`/article/${art.slug}`}
+                  className="group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] transition-all flex flex-col"
+                >
+                  <div className="aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <NewsImage
+                      src={art.featuredImage}
+                      alt={art.title}
+                      category={art.category}
+                      slug={art.slug}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0055FF]">
+                      {art.category}
+                    </span>
+                    <h3 className="mt-1.5 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] transition-colors leading-snug line-clamp-2">
+                      {art.title}
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 flex-1">
+                      {art.excerpt}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0055FF]">
+                      <span>Read Article</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. FAQ ACCORDION ("Questions, Answered.") */}
+      <section className="bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24">
+        <div className="max-w-newspaper mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>A Little Clarity</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Questions, Answered.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Quick answers about my work, portfolio tools, news archive, and how to connect with
+                me directly.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors"
+              >
+                <span>Ask Directly</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-7 space-y-3">
+              {FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-900 dark:text-white"
+                    >
+                      <span>{item.q}</span>
+                      <span className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 text-[#0055FF]">
+                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. BOTTOM DARK NAVY CTA BANNER + SCROLLING MARQUEE TICKER */}
+      <section className="max-w-newspaper mx-auto px-4 pt-4">
+        <div className="rounded-[2rem] bg-[#000422] text-white overflow-hidden shadow-2xl border border-blue-900/40">
+          <div className="px-6 py-12 sm:px-12 sm:py-16 text-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/15 border border-blue-400/30 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-4">
+              Next Step
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              What do you need to build or protect next?
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300">
+              Let&apos;s connect — whether it&apos;s a web platform, custom tool, or digital
+              security consultation.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Talk to Me</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-colors"
+              >
+                <span>Facebook Profile</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Infinite Scrolling Service Marquee */}
+          <div className="border-t border-white/10 bg-[#050C38] py-3.5 overflow-hidden">
+            <div className="pf-marquee-track gap-8 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-200/80">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+                <span key={`${item}-${i}`} className="inline-flex items-center gap-3 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. PROBFLY SIGNATURE FLOATING FROSTED-GLASS BOTTOM PILL DOCK */}
+      <nav
+        aria-label="Quick floating navigation"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]"
+      >
+        <div className="flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#050A1F]/85 backdrop-blur-md border border-white/15 px-2 py-1.5 shadow-2xl text-[11px] font-bold uppercase tracking-wider text-slate-200">
+          <Link
+            href="/"
+            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+          >
+            Home
+          </Link>
+          <a
+            href="#services"
+            className="hidden sm:inline-block px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+          >
+            Services
+          </a>
+          <Link
+            href="/portfolio"
+            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+          >
+            Portfolio
+          </Link>
+          <Link
+            href="/news"
+            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+          >
+            News
+          </Link>
+          <Link
+            href="/about"
+            className="hidden sm:inline-block px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+          >
+            About
+          </Link>
+          <Link
+            href="/contact"
+            className="px-4 py-2 rounded-full bg-white text-[#050A1F] hover:bg-[#0055FF] hover:text-white transition-colors whitespace-nowrap"
+          >
+            Talk to Me
+          </Link>
+        </div>
+      </nav>
+    </div>
+  );
+}

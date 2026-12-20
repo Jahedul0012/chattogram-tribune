@@ -98,6 +98,9 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
 
             <div className="flex items-center gap-3 shrink-0">
               <nav aria-label="Utility links" className="hidden sm:flex items-center gap-3.5">
+                <Link href="/news" className="hover:text-white transition-colors">
+                  News
+                </Link>
                 <Link href="/about" className="hover:text-white transition-colors">
                   About Me
                 </Link>
@@ -405,4 +408,4 @@ export default function SiteHeader({ settings, formattedDate, theme = {}, catego
       )}
     </>
   );
-                    }
+}
