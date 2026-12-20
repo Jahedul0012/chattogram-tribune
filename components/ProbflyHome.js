@@ -338,11 +338,14 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
             </div>
 
             {/* Mobile Tags Row */}
-            <div className="flex lg:hidden flex-wrap justify-center gap-2 mt-4">
-              {[...FLOATING_TAGS_LEFT, ...FLOATING_TAGS_RIGHT].slice(0, 6).map((tag) => (
+            <div className="flex lg:hidden flex-wrap justify-center gap-2.5 mt-5">
+              {[...FLOATING_TAGS_LEFT, ...FLOATING_TAGS_RIGHT].slice(0, 6).map((tag, i) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-200 shadow-sm"
+                  style={{ animationDelay: `${i * 0.45}s` }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
+                  } inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-200 shadow-md`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
                   {tag}
@@ -395,14 +398,14 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
             </h2>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-8 pb-6">
             {SERVICES.map((svc, idx) => {
               const Icon = svc.icon;
               return (
                 <div
                   key={svc.num}
-                  style={{ top: `${72 + idx * 18}px` }}
-                  className={`md:sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/5 transition-all duration-500 hover:shadow-blue-500/20 ${svc.bg}`}
+                  style={{ top: `${72 + idx * 20}px`, zIndex: 10 + idx }}
+                  className={`sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/10 transition-all duration-500 hover:shadow-blue-500/25 ${svc.bg}`}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-8">
