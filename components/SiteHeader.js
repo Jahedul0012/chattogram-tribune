@@ -79,7 +79,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
     <>
       {/* Minimalist Probfly-Style Frosted Top Header */}
       <header
-        style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+        style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           scrolled
             ? 'bg-white/85 dark:bg-[#050A1F]/85 backdrop-blur-xl shadow-sm border-b border-slate-200/80 dark:border-slate-800/80'
@@ -187,7 +187,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
       {/* Slide-out Full Navigation Drawer */}
       {drawerOpen && (
         <div
-          style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+          style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
           className="fixed inset-0 z-50 flex"
         >
           <div
@@ -277,7 +277,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
       {!isAdmin && (
         <nav
           aria-label="Floating site navigation"
-          style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+          style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
           className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
         >
           <div className="flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#050A1F]/85 backdrop-blur-xl border border-white/20 px-2 py-1.5 shadow-[0_16px_44px_-8px_rgba(0,85,255,0.45)] text-[11px] font-bold uppercase tracking-wider text-slate-200">

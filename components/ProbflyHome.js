@@ -199,7 +199,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
 
   return (
     <div
-      style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+      style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
       className="relative pb-24"
     >
       {/* 1. HERO SECTION (Probfly-inspired dot-grid + sky-blue aura + floating service tags) */}

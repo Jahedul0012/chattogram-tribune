@@ -6,7 +6,7 @@ export default function SiteFooter({ settings }) {
 
   return (
     <footer
-      style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}
+      style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
       className="bg-white dark:bg-[#050814] text-slate-600 dark:text-slate-300 mt-16 border-t border-slate-200 dark:border-slate-800/80 pb-24 overflow-hidden"
     >
       <div className="max-w-newspaper mx-auto px-4 pt-14 pb-10">
