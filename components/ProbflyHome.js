@@ -227,11 +227,11 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#050A1F] dark:text-white max-w-4xl mx-auto">
-            protect.{' '}
+            secure.{' '}
             <span className="inline-flex items-center justify-center align-middle mx-1 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#0055FF] text-white shadow-lg shadow-blue-600/30">
               <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
             </span>{' '}
-            grow. <span className="text-[#0055FF]">automate.</span>
+            build. <span className="text-[#0055FF]">scale.</span>
           </h1>
 
           <p className="mt-4 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
@@ -396,7 +396,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               <span>What I Do</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Protect Your Presence. Grow and Automate Your Digital World.
+              Defend Your Brand. Build Faster. Stand Out Online.
             </h2>
           </div>
 
@@ -482,7 +482,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 <span>One Connected Approach</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Different Skills. One Focused Creator.
+                Engineering, Protection &amp; Media Under One Name.
               </h2>
             </div>
             <Link
@@ -737,10 +737,10 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
-                <span>A Little Clarity</span>
+                <span>Quick Answers</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                Questions, Answered.
+                Common Questions.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
                 Quick answers about my work, portfolio tools, news archive, and how to connect with
@@ -794,7 +794,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               Next Step
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              What do you need to build or protect next?
+              Ready to secure your brand or launch your next project?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-300">
               Let&apos;s connect — whether it&apos;s a web platform, custom tool, or digital
