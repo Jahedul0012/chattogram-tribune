@@ -226,23 +226,21 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
           </a>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#050A1F] dark:text-white max-w-4xl mx-auto">
-            secure.{' '}
-            <span className="inline-flex items-center justify-center align-middle mx-1 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#0055FF] text-white shadow-lg shadow-blue-600/30">
-              <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
-            </span>{' '}
-            build. <span className="text-[#0055FF]">scale.</span>
+          <h1 className="text-4xl sm:text-6xl md:text-[68px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#050A1F] dark:text-white max-w-4xl mx-auto">
+            Digital Security,{' '}
+            <span className="text-[#0055FF]">Web &amp; Media</span>
           </h1>
 
           <p className="mt-4 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-            Digital Trust, Web Engineering &amp; Creative Technology by{' '}
+            Official site of{' '}
             <strong className="text-slate-900 dark:text-white">{founderName}</strong>{' '}
             <span
               style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
               className="font-bold tracking-normal text-[#0055FF] dark:text-blue-400"
             >
               (জাহিদুল ইসলাম হৃদয়)
-            </span>
+            </span>{' '}
+            for social media protection, web projects, and independent reporting.
           </p>
 
           {/* Hero CTA Pills */}
@@ -291,20 +289,20 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               ))}
             </div>
 
-            {/* Center Portrait Showcase */}
+            {/* Center Portrait Showcase (rock-steady, no excessive bobbing) */}
             <div className="lg:col-span-4 flex flex-col items-center">
-              <div className="relative pf-float-slow">
+              <div className="relative">
                 <div
                   aria-hidden="true"
-                  className="pf-aura absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-[#0055FF]/35 via-sky-400/25 to-violet-500/30 blur-2xl pointer-events-none"
+                  className="pf-aura absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-[#0055FF]/25 via-sky-400/20 to-transparent blur-2xl pointer-events-none"
                 />
-                <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/30 via-sky-200/40 to-transparent dark:from-[#0055FF]/45 dark:via-blue-900/20">
+                <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/25 via-sky-200/30 to-transparent dark:from-[#0055FF]/35 dark:via-blue-900/20">
                   <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
                     {founderAvatar ? (
                       <img
                         src={founderAvatar}
                         alt={founderName}
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
@@ -313,8 +311,8 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                     )}
                   </div>
                   <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F]/95 backdrop-blur text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-xl border border-blue-500/40 inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Available for Projects</span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span>Jahedul Islam Hridoy</span>
                   </div>
                 </div>
               </div>
@@ -363,11 +361,10 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-3">
             <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
-            <span>Supporting People. Building Digital Brands.</span>
+            <span>About My Work</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
-            Combining Computer Science, Digital Media, and Practical Security to Build Trusted Online
-            Platforms.
+            Practical web development, social media protection, and independent digital media.
           </h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
             {[
@@ -396,7 +393,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               <span>What I Do</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Defend Your Brand. Build Faster. Stand Out Online.
+              Services &amp; Areas of Work
             </h2>
           </div>
 
@@ -498,12 +495,12 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
             <div className="pf-card-lift md:col-span-7 rounded-3xl bg-[#F0F6FF] dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-6 sm:p-8">
               <Zap className="w-8 h-8 text-[#0055FF] mb-4" />
               <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
-                End-to-End Execution Without Agencies Slowing You Down
+                Direct Work, Fast Communication
               </h3>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                From designing clean interfaces and writing full-stack Next.js code to configuring
-                Cloudflare DNS, SSL, and DMCA protection — everything is delivered directly, fast,
-                and reliably.
+                Whether setting up a Next.js site, configuring Cloudflare DNS and DMCA protection,
+                or helping resolve a fake Facebook page issue, you work directly with me from start
+                to finish.
               </p>
             </div>
             <div className="pf-card-lift md:col-span-5 rounded-3xl bg-[#000422] text-white p-6 sm:p-8 flex flex-col justify-between">
@@ -794,11 +791,10 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               Next Step
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Ready to secure your brand or launch your next project?
+              Need help with a fake page, harassment case, or website?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-300">
-              Let&apos;s connect — whether it&apos;s a web platform, custom tool, or digital
-              security consultation.
+              Send a message directly or reach out on Facebook to discuss your case or project.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
