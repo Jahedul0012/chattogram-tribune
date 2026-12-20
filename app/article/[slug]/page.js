@@ -1,7 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, ChevronRight, Clock, MapPin, ShieldCheck, User } from 'lucide-react';
-import { getArticleBySlug, getArticles, getCategories, getCategoryName, getSettings } from '@/lib/data';
+import { ArrowLeft, BookOpen, ChevronRight, Clock, Eye, MapPin, ShieldCheck, User } from 'lucide-react';
+import {
+  getArticleBySlug,
+  getArticles,
+  getCategories,
+  getCategoryName,
+  getSettings,
+  incrementArticleViews,
+} from '@/lib/data';
+import { isAdminAuthenticated } from '@/lib/auth';
 import { estimateReadTime, formatDateTime, formatRelativeTime } from '@/lib/format';
 import NewsImage from '@/components/NewsImage';
 import ReadingProgress from '@/components/ReadingProgress';
@@ -66,8 +74,12 @@ export default async function ArticlePage({ params }) {
     getSettings(),
   ]);
 
-  if (!article) {
+  if (!article || (article.status === 'draft' && !isAdminAuthenticated())) {
     notFound();
+  }
+
+  if (article.status === 'published') {
+    incrementArticleViews(article.slug).catch(() => {});
   }
 
   const categoryName = getCategoryName(article.category, categories);
@@ -152,6 +164,10 @@ export default async function ArticlePage({ params }) {
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 <BookOpen className="w-3.5 h-3.5 text-[var(--accent)]" />
                 {estimateReadTime(article.body)}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <Eye className="w-3.5 h-3.5 text-[var(--accent)]" />
+                {(Number(article.views || 0) + 1).toLocaleString()} views
               </span>
             </div>
 
