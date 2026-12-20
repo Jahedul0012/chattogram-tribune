@@ -156,3 +156,92 @@ html.dark .pf-dot-grid {
 .pf-marquee-track:hover {
   animation-play-state: paused;
 }
+
+/* Smooth 60fps Floating UI/UX Motion */
+@keyframes pf-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes pf-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes pf-aura-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.85;
+  }
+}
+
+.pf-float-slow {
+  animation: pf-float-slow 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-float-alt {
+  animation: pf-float-alt 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-aura {
+  animation: pf-aura-breathe 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.pf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.pf-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.pf-card-lift {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.pf-card-lift:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 22px 45px -16px rgba(0, 85, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-float-slow,
+  .pf-float-alt,
+  .pf-aura,
+  .pf-marquee-track {
+    animation: none !important;
+  }
+  .pf-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
