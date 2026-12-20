@@ -117,3 +117,42 @@ html.dark[data-card-style='elevated'] .jannah-card {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+.pf-dot-grid {
+  background-color: #f7faff;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(37, 99, 235, 0.16), transparent 58%),
+    radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+html.dark .pf-dot-grid {
+  background-color: #050816;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(37, 99, 235, 0.28), transparent 58%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+@keyframes pf-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.pf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pf-marquee 28s linear infinite;
+}
+
+.pf-marquee-track:hover {
+  animation-play-state: paused;
+}
