@@ -133,7 +133,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Hind+Siliguri:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500..700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:ital,wght@0,600..900;1,600..800&display=swap"
           rel="stylesheet"
         />
         <meta
@@ -148,7 +148,7 @@ export default async function RootLayout({ children }) {
         />
         <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" async />
       </head>
-      <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 select-none">
+      <body className="font-sans bg-[#F6F4EF] text-[#111111] dark:bg-[#0C0C0E] dark:text-[#F4F3EF] antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 select-none">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
         <ContentProtection siteName={settings?.siteName || 'Jahedul Islam Hridoy'} />
         {(settings?.watermarkMode || 'background') !== 'off' &&
