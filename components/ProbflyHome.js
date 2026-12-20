@@ -1,94 +1,193 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Minus, Plus, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  BadgeCheck,
+  Code2,
+  Cpu,
+  Globe,
+  Layers,
+  MessageCircle,
+  MessageSquare,
+  Minus,
+  Newspaper,
+  Plus,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  X,
+  Zap,
+} from 'lucide-react';
 import NewsImage from './NewsImage';
+
+const FLOATING_TAGS_LEFT = [
+  'ACCOUNT RECOVERY',
+  'BRAND PROTECTION',
+  'DMCA SECURITY',
+  'VERIFICATION SUPPORT',
+];
+
+const FLOATING_TAGS_RIGHT = [
+  'WEB & AUTOMATION',
+  'CUSTOM TOOLS',
+  'DIGITAL CREATION',
+  'INDEPENDENT MEDIA',
+];
 
 const SERVICES = [
   {
-    code: '01',
-    area: 'PROTECTION',
-    title: 'Fake Page & Impersonation Removal',
-    desc: 'Preparing official ownership proof and submitting structured reports to Meta support channels to remove unauthorized pages copying client brands or identities.',
-    meta: 'META SUPPORT  /  COMMUNITY STANDARDS  /  BRAND SAFETY',
+    num: '01',
+    title: 'Web, Software & Automation',
+    subtitle: 'Modern full-stack web apps, custom portals, and cloud-deployed tools.',
+    desc: 'From high-speed Next.js platforms and MongoDB backends to custom admin studios, Cloudflare security, and automated web workflows built for real-world performance.',
+    tags: ['Next.js & React', 'MongoDB & APIs', 'Cloudflare Security', 'Automation Tools'],
+    bg: 'bg-[#DCEBFF] text-[#0B1221]',
+    pill: 'bg-[#0055FF] text-white',
     href: '/portfolio',
-    linkText: 'Inspect resolved cases',
+    cta: 'Explore Projects',
+    icon: Code2,
   },
   {
-    code: '02',
-    area: 'SECURITY',
-    title: 'Online Harassment & Rights Resolution',
-    desc: 'Helping individuals and creators document abusive reposts, navigate official intellectual property and harassment channels, and secure compromised social accounts.',
-    meta: 'ACCOUNT RECOVERY  /  HARASSMENT RESPONSE  /  2FA HARDENING',
+    num: '02',
+    title: 'Social Media Security & Recovery Support',
+    subtitle: 'Guiding creators and individuals through official protection channels.',
+    desc: 'Helping people secure compromised social accounts, strengthen two-factor security, and navigate official platform recovery and impersonation reporting workflows.',
+    tags: ['Account Security', 'Official Appeals', 'Impersonation Help', 'Profile Hardening'],
+    bg: 'bg-[#D9F8E5] text-[#0B1F16]',
+    pill: 'bg-[#059669] text-white',
     href: '/contact',
-    linkText: 'Request assistance',
+    cta: 'Get Support',
+    icon: ShieldCheck,
   },
   {
-    code: '03',
-    area: 'ENGINEERING',
-    title: 'Web Platforms & Custom Tools',
-    desc: 'Building fast Next.js and MongoDB web applications, custom admin dashboards, productivity utilities like Auto State Maker, and Cloudflare-hardened deployments.',
-    meta: 'NEXT.JS  /  MONGODB  /  CLOUDFLARE WAF  /  AUTOMATION',
-    href: '/portfolio',
-    linkText: 'View portfolio archive',
-  },
-  {
-    code: '04',
-    area: 'RIGHTS',
-    title: 'DMCA & Content Ownership Systems',
-    desc: 'Setting up canonical publishing proof, structured NewsArticle metadata, watermarking, hotlink shields, and formal DMCA documentation for publishers.',
-    meta: 'DMCA COMPLIANCE  /  CANONICAL PROOF  /  HOTLINK SHIELD',
+    num: '03',
+    title: 'Brand Protection & Content Rights',
+    subtitle: 'Keep your original media, identity, and digital publishing protected.',
+    desc: 'Implementing site-wide watermarking, hotlink protection, DMCA ownership proofs, canonical metadata, and structured schema so your original work stays verifiable.',
+    tags: ['DMCA Policy & Proofs', 'Hotlink Shield', 'SEO Canonical', 'Anti-Scrape'],
+    bg: 'bg-[#FEF3C7] text-[#261805]',
+    pill: 'bg-[#D97706] text-white',
     href: '/dmca',
-    linkText: 'Read DMCA protocol',
+    cta: 'View DMCA Policy',
+    icon: Shield,
   },
   {
-    code: '05',
-    area: 'MEDIA',
-    title: 'Independent News & Digital Publishing',
-    desc: 'Operating an independent news portal covering national affairs, trade, technology, and regional stories with video reporting and verified archives.',
-    meta: 'ORIGINAL REPORTING  /  VIDEO DISPATCHES  /  E-PAPER',
-    href: '/news',
-    linkText: 'Enter News Portal',
-  },
-  {
-    code: '06',
-    area: 'CREATIVE',
-    title: 'Digital Creation & Audience Strategy',
-    desc: 'Growing an active 26K+ community on Facebook through short-form video, editorial storytelling, and consistent personal brand presentation.',
-    meta: '26K+ FOLLOWERS  /  SHORT-FORM MEDIA  /  IDENTITY',
+    num: '04',
+    title: 'Digital Creation & Community Growth',
+    subtitle: 'Engaging storytelling, short-form video, and 26K+ social reach.',
+    desc: 'Building authentic digital presence through high-impact reels, personal brand positioning, visual design, and audience engagement across Facebook and the web.',
+    tags: ['26K+ Audience', 'Short-Form Reels', 'Visual Identity', 'Personal Branding'],
+    bg: 'bg-[#EDE9FE] text-[#1A103D]',
+    pill: 'bg-[#6D28D9] text-white',
     href: 'https://www.facebook.com/h4idoy',
     external: true,
-    linkText: 'Visit official Facebook',
+    cta: 'Follow on Facebook',
+    icon: Sparkles,
+  },
+  {
+    num: '05',
+    title: 'Custom Tools & Productivity Utilities',
+    subtitle: 'Purpose-built utilities like Auto State Maker and web dashboards.',
+    desc: 'Designing lightweight, fast digital utilities and web-based tools that simplify repetitive tasks with clean interfaces and reliable output.',
+    tags: ['Auto State Maker', 'Web Utilities', 'Fast UI', 'Custom Workflows'],
+    bg: 'bg-[#FFE4E6] text-[#2A0A12]',
+    pill: 'bg-[#E11D48] text-white',
+    href: '/portfolio',
+    cta: 'See Tools Showcase',
+    icon: Cpu,
+  },
+  {
+    num: '06',
+    title: 'Independent Digital News & Media',
+    subtitle: 'Original reporting, articles, photo & video stories on jahedulislamhridoy.com.',
+    desc: 'Running an independent digital publication covering national affairs, technology, trade, and stories that matter — complete with live video streaming and archive.',
+    tags: ['Live Articles', 'Video Reports', 'E-Paper', 'Verified Publisher'],
+    bg: 'bg-[#E0F2FE] text-[#082032]',
+    pill: 'bg-[#0284C7] text-white',
+    href: '/news',
+    cta: 'Open News Portal',
+    icon: Newspaper,
   },
 ];
 
 const FAQS = [
   {
-    code: 'Q.01',
-    q: 'What kind of cases and projects does Jahedul Islam Hridoy handle?',
-    a: 'I handle fake Facebook page removal guidance, online harassment and unauthorized content reporting via official Meta channels, account security hardening, and full-stack Next.js web projects.',
+    q: 'What services and projects does Jahedul Islam Hridoy work on?',
+    a: 'I build modern web platforms (Next.js, React, MongoDB), custom productivity tools, personal brand websites, and provide official social media security & account recovery guidance alongside digital content creation.',
   },
   {
-    code: 'Q.02',
-    q: 'Are the Work Proof screenshots on this website genuine?',
-    a: 'Yes. Every case card displays real Meta Support Inbox and intellectual property resolution confirmations, with client report IDs redacted strictly for privacy.',
+    q: 'Where can I see your tools, websites, and project screenshots?',
+    a: 'You can visit the dedicated Portfolio page (/portfolio) to browse screenshots, descriptions, tech stacks, and live links for all featured projects and tools.',
   },
   {
-    code: 'Q.03',
-    q: 'Where is the full independent News Portal located?',
-    a: 'The complete newsroom with category archives, video stories, and E-Paper lives at /news, kept cleanly separated from my personal portfolio and security dossier.',
+    q: 'Where are all the news articles and blog posts located?',
+    a: 'The latest articles appear right below in the Journal section, and the complete news portal with every category and E-Paper is available anytime at /news.',
   },
   {
-    code: 'Q.04',
-    q: 'How can I reach out regarding an urgent fake page or web project?',
-    a: 'Use the Contact page (/contact) or message directly through my official Facebook profile (facebook.com/h4idoy) with full details.',
+    q: 'How can I contact you for a project or collaboration?',
+    a: 'Click "Talk to Me" in the floating menu to open the Contact page (/contact), or reach out directly via my official Facebook profile (facebook.com/h4idoy).',
   },
+  {
+    q: 'Is all content on jahedulislamhridoy.com DMCA protected?',
+    a: 'Yes. Every page is protected with official DMCA tracking, canonical ownership schema, Cloudflare anti-scrape & hotlink shields, and transparent copyright policies (/dmca).',
+  },
+];
+
+const MARQUEE_ITEMS = [
+  'WEB & AUTOMATION',
+  'ACCOUNT SECURITY SUPPORT',
+  'CUSTOM TOOLS',
+  'DIGITAL CREATION',
+  'BRAND PROTECTION',
+  'NEXT.JS & CLOUD',
+  'DMCA COMPLIANCE',
+  'INDEPENDENT MEDIA',
 ];
 
 export default function ProbflyHome({ settings = {}, latestArticles = [], projects = [] }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeNav, setActiveNav] = useState('home');
+  const [showTopBtn, setShowTopBtn] = useState(false);
   const [previewProof, setPreviewProof] = useState(null);
+
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll('.pf-reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    nodes.forEach((el) => io.observe(el));
+
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      setShowTopBtn(y > 380);
+      const servicesEl = document.getElementById('services');
+      const journalEl = document.getElementById('journal');
+      const sTop = servicesEl ? servicesEl.offsetTop - 220 : Infinity;
+      const jTop = journalEl ? journalEl.offsetTop - 220 : Infinity;
+      if (y >= jTop) setActiveNav('journal');
+      else if (y >= sTop) setActiveNav('services');
+      else setActiveNav('home');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   const founderName = settings?.founderName || 'Jahedul Islam Hridoy';
   const founderAvatar = (settings?.founderAvatar || '').trim();
@@ -96,160 +195,239 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
     settings?.facebookUrl && settings.facebookUrl !== 'https://facebook.com'
       ? settings.facebookUrl
       : 'https://www.facebook.com/h4idoy';
+  const whatsappUrl = (settings?.whatsappUrl || '').trim();
+  const telegramUrl = (settings?.telegramUrl || '').trim();
+  const quickChatUrl = whatsappUrl || telegramUrl || 'https://m.me/h4idoy';
+  const quickChatLabel = whatsappUrl
+    ? 'WhatsApp Chat'
+    : telegramUrl
+      ? 'Telegram Chat'
+      : 'Messenger';
 
   const journalPosts = (latestArticles || []).slice(0, 6);
 
   return (
-    <div className="bg-[#F6F4EF] dark:bg-[#0C0C0E] text-[#111111] dark:text-[#F4F3EF]">
-      {/* SECTION 00 // ASYMMETRIC EDITORIAL HERO */}
-      <section className="border-b-2 border-zinc-900 dark:border-zinc-700">
-        <div className="max-w-newspaper mx-auto px-4 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Asymmetric Editorial Typography */}
-            <div className="lg:col-span-7">
-              <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B91C1C] pb-3 border-b border-zinc-900 dark:border-zinc-700 inline-block mb-6">
-                00 — OFFICIAL DOSSIER &amp; PUBLISHER DESK
-              </div>
+    <div
+      style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}
+      className="relative pb-24"
+    >
+      {/* 1. HERO SECTION (Probfly-inspired dot-grid + sky-blue aura + floating service tags) */}
+      <section className="pf-dot-grid relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <div className="max-w-newspaper mx-auto px-4 text-center relative z-10">
+          {/* Social Proof Pill */}
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-[#0055FF] transition-colors mb-6"
+          >
+            <BadgeCheck className="w-4 h-4 text-[#0055FF]" />
+            <span>Verified Creator</span>
+            <span className="text-slate-300 dark:text-slate-600">|</span>
+            <span className="inline-flex items-center gap-0.5 text-amber-500">
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <Star className="w-3.5 h-3.5 fill-current" />
+            </span>
+            <span className="font-bold text-slate-900 dark:text-white">26K+ Followers</span>
+          </a>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-[-0.02em] leading-[1.06] text-[#111111] dark:text-[#F4F3EF]">
-                Digital Security, Web Engineering &amp; Independent Reporting.
-              </h1>
+          {/* Headline */}
+          <h1 className="text-4xl sm:text-6xl md:text-[68px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#050A1F] dark:text-white max-w-4xl mx-auto">
+            Digital Security,{' '}
+            <span className="text-[#0055FF]">Web &amp; Media</span>
+          </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
-                Official hub of{' '}
-                <strong className="text-[#111111] dark:text-white">{founderName}</strong>{' '}
+          <p className="mt-4 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            Official site of{' '}
+            <strong className="text-slate-900 dark:text-white">{founderName}</strong>{' '}
+            <span
+              style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
+              className="font-bold tracking-normal text-[#0055FF] dark:text-blue-400"
+            >
+              (জাহিদুল ইসলাম হৃদয়)
+            </span>{' '}
+            for social media protection, web projects, and independent reporting.
+          </p>
+
+          {/* Hero CTA Pills */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 shadow-lg shadow-blue-600/25 transition-all"
+            >
+              <span>Talk to Me</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-all"
+            >
+              <span>Explore Portfolio</span>
+              <ArrowUpRight className="w-4 h-4 text-[#0055FF]" />
+            </Link>
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-3.5 transition-all"
+            >
+              <Newspaper className="w-4 h-4" />
+              <span>News Portal</span>
+            </Link>
+            <a
+              href={quickChatUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-3.5 shadow-md shadow-emerald-600/20 transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{quickChatLabel}</span>
+            </a>
+          </div>
+
+          {/* Portrait + Floating Service Tags Stage */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 max-w-5xl mx-auto">
+            {/* Left Floating Tags */}
+            <div className="hidden lg:flex flex-col items-end gap-3.5 lg:col-span-4">
+              {FLOATING_TAGS_LEFT.map((tag, i) => (
                 <span
-                  style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
-                  className="font-bold tracking-normal text-[#B91C1C]"
+                  key={tag}
+                  style={{
+                    marginRight: `${(i % 2) * 26}px`,
+                    animationDelay: `${i * 0.65}s`,
+                  }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
+                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
                 >
-                  (জাহিদুল ইসলাম হৃদয়)
-                </span>{' '}
-                — CSE student at BGC Trust University Bangladesh, digital creator (26K+ followers),
-                and founder of an independent newsroom focused on brand safety, web tools, and
-                public-interest stories.
-              </p>
+                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                  {tag}
+                </span>
+              ))}
+            </div>
 
-              {/* Single-Line Typographic Index (Replaces Scattered Pills) */}
-              <div className="mt-7 py-3.5 border-y border-zinc-400/70 dark:border-zinc-800 font-mono-ed text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-zinc-800 dark:text-zinc-300 leading-relaxed">
-                ACCOUNT RECOVERY <span className="text-[#B91C1C] mx-1.5">/</span> FAKE PAGE REMOVAL{' '}
-                <span className="text-[#B91C1C] mx-1.5">/</span> DMCA SECURITY{' '}
-                <span className="text-[#B91C1C] mx-1.5">/</span> WEB PLATFORMS{' '}
-                <span className="text-[#B91C1C] mx-1.5">/</span> NEWSROOM
-              </div>
-
-              {/* Sharp Rectangular CTA Buttons & Underlined Editorial Links */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact"
-                  className="bg-[#111111] dark:bg-[#F4F3EF] text-[#F6F4EF] dark:text-[#111111] hover:bg-[#B91C1C] dark:hover:bg-[#B91C1C] dark:hover:text-white border border-[#111111] dark:border-[#F4F3EF] font-mono-ed text-xs font-bold uppercase tracking-[0.16em] px-6 py-3.5 transition-colors"
-                >
-                  Contact Directly
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="bg-transparent text-[#111111] dark:text-[#F4F3EF] hover:bg-[#111111] hover:text-white dark:hover:bg-[#F4F3EF] dark:hover:text-[#111111] border border-zinc-900 dark:border-zinc-400 font-mono-ed text-xs font-bold uppercase tracking-[0.16em] px-6 py-3.5 transition-colors"
-                >
-                  View Work Proof
-                </Link>
-                <Link
-                  href="/news"
-                  className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] text-[#B91C1C] underline underline-offset-4 hover:text-[#111111] dark:hover:text-white px-2 py-2 transition-colors"
-                >
-                  Open News Portal
-                </Link>
+            {/* Center Portrait Showcase (rock-steady, no excessive bobbing) */}
+            <div className="lg:col-span-4 flex flex-col items-center">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="pf-aura absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-[#0055FF]/25 via-sky-400/20 to-transparent blur-2xl pointer-events-none"
+                />
+                <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/25 via-sky-200/30 to-transparent dark:from-[#0055FF]/35 dark:via-blue-900/20">
+                  <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
+                    {founderAvatar ? (
+                      <img
+                        src={founderAvatar}
+                        alt={founderName}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
+                        JH
+                      </div>
+                    )}
+                  </div>
+                  <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F]/95 backdrop-blur text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-xl border border-blue-500/40 inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span>Jahedul Islam Hridoy</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Sharp-Framed Editorial Portrait + Dossier Metadata */}
-            <div className="lg:col-span-5">
-              <figure className="border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-3 shadow-[6px_6px_0px_#111111] dark:shadow-[6px_6px_0px_#B91C1C]">
-                <div className="aspect-[4/4] w-full overflow-hidden bg-zinc-900 border border-zinc-300 dark:border-zinc-800">
-                  {founderAvatar ? (
-                    <img
-                      src={founderAvatar}
-                      alt={founderName}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center font-serif text-5xl font-bold text-white">
-                      JH
-                    </div>
-                  )}
-                </div>
-                <figcaption className="mt-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 font-mono-ed text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                  <span>FIG. 01 // {founderName}</span>
-                  <a
-                    href={facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#B91C1C] font-bold underline underline-offset-2"
-                  >
-                    26K+ ON FACEBOOK
-                  </a>
-                </figcaption>
-              </figure>
+            {/* Right Floating Tags */}
+            <div className="hidden lg:flex flex-col items-start gap-3.5 lg:col-span-4">
+              {FLOATING_TAGS_RIGHT.map((tag, i) => (
+                <span
+                  key={tag}
+                  style={{
+                    marginLeft: `${(i % 2) * 26}px`,
+                    animationDelay: `${0.4 + i * 0.7}s`,
+                  }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-alt' : 'pf-float-slow'
+                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Mobile Tags Row */}
+            <div className="flex lg:hidden flex-wrap justify-center gap-2.5 mt-5">
+              {[...FLOATING_TAGS_LEFT, ...FLOATING_TAGS_RIGHT].slice(0, 6).map((tag, i) => (
+                <span
+                  key={tag}
+                  style={{ animationDelay: `${i * 0.45}s` }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
+                  } inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-200 shadow-md`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 01 // SERVICES & CAPABILITIES (SHARP 1PX EDITORIAL GRID) */}
-      <section id="services" className="border-b-2 border-zinc-900 dark:border-zinc-700 py-14 sm:py-20">
-        <div className="max-w-newspaper mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-900 dark:border-zinc-700 pb-4 mb-10">
-            <div>
-              <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-1.5">
-                SECTION // 01 — SERVICES
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
-                Practice Areas &amp; Technical Work
-              </h2>
-            </div>
-            <p className="font-mono-ed text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-              DIRECT EXECUTION · NO INTERMEDIARIES
-            </p>
+      {/* 2. MISSION / TRUST STRIP */}
+      <section className="pf-reveal bg-white dark:bg-[#0B0F19] py-14 sm:py-20 border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+            <span>About My Work</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+            Practical web development, social media protection, and independent digital media.
+          </h2>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+            {[
+              'CSE · BGC Trust University',
+              '26K+ Facebook Community',
+              'DMCA.com Protected Portal',
+              'Cloudflare & Railway Cloud',
+            ].map((item) => (
+              <span
+                key={item}
+                className="rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-300"
+              >
+                {item}
+              </span>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((svc) => (
+          {/* Verified Live Stats Strip */}
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+            {[
+              { value: '26K+', label: 'Verified Followers', sub: 'facebook.com/h4idoy' },
+              {
+                value: `${Math.max(projects.length, 5)}+`,
+                label: 'Published Case Proofs',
+                sub: 'Meta & Web Portfolio',
+              },
+              {
+                value: `${Math.max(latestArticles.length, 1)}+`,
+                label: 'News & Reports',
+                sub: 'Independent Portal',
+              },
+              { value: '100%', label: 'DMCA Protected', sub: 'Cloudflare WAF Active' },
+            ].map((stat) => (
               <div
-                key={svc.code}
-                className="ed-card border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-6 flex flex-col justify-between"
+                key={stat.label}
+                className="pf-card-lift rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#111827] p-4 sm:p-5"
               >
-                <div>
-                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 mb-4 font-mono-ed text-[11px] font-bold uppercase tracking-widest">
-                    <span className="text-[#B91C1C]">NO. {svc.code}</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">{svc.area}</span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold leading-snug text-[#111111] dark:text-[#F4F3EF]">
-                    {svc.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                    {svc.desc}
-                  </p>
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0055FF] tracking-tight">
+                  {stat.value}
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono-ed text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
-                    {svc.meta}
-                  </p>
-                  {svc.external ? (
-                    <a
-                      href={svc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono-ed text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-white underline decoration-[#B91C1C] decoration-2 underline-offset-4 hover:text-[#B91C1C] transition-colors"
-                    >
-                      {svc.linkText}
-                    </a>
-                  ) : (
-                    <Link
-                      href={svc.href}
-                      className="font-mono-ed text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-white underline decoration-[#B91C1C] decoration-2 underline-offset-4 hover:text-[#B91C1C] transition-colors"
-                    >
-                      {svc.linkText}
-                    </Link>
-                  )}
+                <div className="mt-1 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                  {stat.label}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  {stat.sub}
                 </div>
               </div>
             ))}
@@ -257,37 +435,207 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         </div>
       </section>
 
-      {/* SECTION 02 // VERIFIED WORK PROOF ARCHIVE */}
-      {projects.length > 0 && (
-        <section
-          id="work-proof"
-          className="border-b-2 border-zinc-900 dark:border-zinc-700 bg-[#ECE9E1]/60 dark:bg-[#101013] py-14 sm:py-20"
-        >
-          <div className="max-w-newspaper mx-auto px-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-900 dark:border-zinc-700 pb-4 mb-10">
+      {/* 3. DEEP MIDNIGHT NAVY STICKY STACKING SERVICE CARDS (#services) */}
+      <section id="services" className="bg-[#000422] text-white py-16 sm:py-24 relative">
+        <div className="max-w-newspaper mx-auto px-4">
+          <div className="max-w-3xl mb-12">
+            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-400 mb-3">
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
+              <span>What I Do</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Services &amp; Areas of Work
+            </h2>
+          </div>
+
+          <div className="space-y-8 pb-6">
+            {SERVICES.map((svc, idx) => {
+              const Icon = svc.icon;
+              return (
+                <div
+                  key={svc.num}
+                  style={{ top: `${72 + idx * 20}px`, zIndex: 10 + idx }}
+                  className={`sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/10 transition-all duration-500 hover:shadow-blue-500/25 ${svc.bg}`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-8">
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="text-xs font-extrabold tracking-widest uppercase opacity-60">
+                          Service {svc.num}
+                        </span>
+                        <span className="h-px w-8 bg-current opacity-25" />
+                      </div>
+                      <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        {svc.title}
+                      </h3>
+                      <p className="mt-2 text-sm sm:text-base font-semibold opacity-80">
+                        {svc.subtitle}
+                      </p>
+                      <p className="mt-3 text-sm sm:text-base opacity-80 leading-relaxed max-w-2xl">
+                        {svc.desc}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {svc.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full bg-white/75 backdrop-blur px-3 py-1 text-xs font-bold text-slate-900"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-6">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/80 shadow-md flex items-center justify-center text-slate-900">
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10" />
+                      </div>
+
+                      {svc.external ? (
+                        <a
+                          href={svc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider shadow-md hover:opacity-90 transition-opacity ${svc.pill}`}
+                        >
+                          <span>{svc.cta}</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={svc.href}
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider shadow-md hover:opacity-90 transition-opacity ${svc.pill}`}
+                        >
+                          <span>{svc.cta}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. BENTO GRID: WHY WORK WITH ME */}
+      <section className="pf-reveal bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-newspaper mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>One Connected Approach</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Engineering, Protection &amp; Media Under One Name.
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
+            >
+              <span>About Jahedul</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div className="pf-card-lift md:col-span-7 rounded-3xl bg-[#F0F6FF] dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-6 sm:p-8">
+              <Zap className="w-8 h-8 text-[#0055FF] mb-4" />
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+                Direct Work, Fast Communication
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Whether setting up a Next.js site, configuring Cloudflare DNS and DMCA protection,
+                or helping resolve a fake Facebook page issue, you work directly with me from start
+                to finish.
+              </p>
+            </div>
+            <div className="pf-card-lift md:col-span-5 rounded-3xl bg-[#000422] text-white p-6 sm:p-8 flex flex-col justify-between">
+              <Layers className="w-8 h-8 text-blue-400 mb-4" />
               <div>
-                <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-1.5">
-                  SECTION // 02 — VERIFIED RECORDS
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
-                  Resolved Cases &amp; Work Proof
-                </h2>
-                <p className="mt-1.5 text-sm text-zinc-700 dark:text-zinc-400">
-                  Confirmed platform actions on fake pages and online harassment. Reference IDs are
-                  masked for client privacy.
+                <h3 className="text-xl font-extrabold mb-2">Core Stack &amp; Focus</h3>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {['Design', 'Development', 'Protection', 'Automation', 'Media', 'Cloud'].map(
+                    (s) => (
+                      <span
+                        key={s}
+                        className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold"
+                      >
+                        {s}
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="pf-card-lift md:col-span-5 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+              <ShieldCheck className="w-8 h-8 text-emerald-600 mb-3" />
+              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+                Security-Hardened Architecture
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Built with strict CSP headers, Cloudflare WAF/Bot Fight Mode, timing-safe auth, and
+                magic-byte verified uploads.
+              </p>
+            </div>
+            <div className="pf-card-lift md:col-span-7 rounded-3xl bg-[#F5F3FF] dark:bg-slate-900 border border-violet-100 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <Globe className="w-8 h-8 text-violet-600 mb-3" />
+                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-1.5">
+                  Explore Featured Tools &amp; Screenshots
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  Browse my live portfolio of custom tools, web apps, and utilities.
                 </p>
               </div>
               <Link
                 href="/portfolio"
-                className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-white underline decoration-[#B91C1C] decoration-2 underline-offset-4 hover:text-[#B91C1C] shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold uppercase tracking-wider px-5 py-3 shrink-0 hover:bg-[#0055FF] dark:hover:bg-[#0055FF] dark:hover:text-white transition-colors"
               >
-                Full Archive ({projects.length})
+                <span>Open Portfolio</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
 
+      {/* 5. VERIFIED WORK PROOF SHOWCASE (Live from MongoDB /api/portfolio) */}
+      {projects.length > 0 && (
+        <section
+          id="work-proof"
+          className="pf-reveal bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
+        >
+          <div className="max-w-newspaper mx-auto px-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Verified Work Proof</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Real Cases Resolved &amp; Client Proof
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  Official confirmations for fake page removals and online harassment resolution
+                  (report IDs masked for client privacy).
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0055FF] text-slate-900 dark:text-white text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
+              >
+                <span>View All Proof ({projects.length})</span>
+                <ArrowUpRight className="w-4 h-4 text-[#0055FF]" />
+              </Link>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.slice(0, 6).map((proj, index) => (
-                <article
+              {projects.slice(0, 6).map((proj) => (
+                <div
                   key={proj._id}
                   onClick={() => proj.screenshotUrl && setPreviewProof(proj)}
                   role={proj.screenshotUrl ? 'button' : undefined}
@@ -298,68 +646,105 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                       setPreviewProof(proj);
                     }
                   }}
-                  className="ed-card cursor-pointer border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] flex flex-col"
+                  className="pf-card-lift group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] shadow-sm flex flex-col"
                 >
-                  <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono-ed text-[10px] font-bold uppercase tracking-widest">
-                    <span className="text-[#B91C1C]">CASE 0{index + 1}</span>
-                    <span className="text-zinc-600 dark:text-zinc-400">{proj.category}</span>
-                  </div>
-
                   {proj.screenshotUrl && (
-                    <div className="relative aspect-[16/10] bg-zinc-950 overflow-hidden border-b border-zinc-900 dark:border-zinc-700">
+                    <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
                       <img
                         src={proj.screenshotUrl}
                         alt={proj.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 shadow">
+                        <BadgeCheck className="w-3 h-3" />
+                        <span>{proj.category}</span>
+                      </span>
+                      <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 text-white text-[10px] font-bold px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        Click to Zoom
+                      </span>
                     </div>
                   )}
-
                   <div className="p-5 flex-1 flex flex-col">
-                    <h3 className="font-serif text-xl font-bold leading-snug text-[#111111] dark:text-[#F4F3EF]">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] transition-colors leading-snug">
                       {proj.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed flex-1">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed flex-1">
                       {proj.description}
                     </p>
-                    <p className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 font-mono-ed text-[10px] uppercase tracking-widest text-zinc-500">
-                      CLICK TO INSPECT PROOF
-                    </p>
                   </div>
-                </article>
+                </div>
+              ))}
+            </div>
+
+            {/* Verified Case Outcomes & Trust Standards */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  badge: 'Impersonation Resolved',
+                  quote:
+                    'Fake Facebook pages copying client identity documented and removed permanently through official Meta Community Standards review.',
+                  meta: 'Verified Meta Support Confirmation',
+                },
+                {
+                  badge: 'Harassment & IP Removal',
+                  quote:
+                    'Unauthorized content and targeted online harassment posts removed cleanly with full report ID privacy redaction.',
+                  meta: 'Official Intellectual Property Filing',
+                },
+                {
+                  badge: 'Confidential Direct Desk',
+                  quote:
+                    'Every case inquiry and web project is handled directly by Jahedul Islam Hridoy without third-party middlemen.',
+                  meta: 'Direct Contact · jahedulislamhridoy.com',
+                },
+              ].map((item) => (
+                <div
+                  key={item.badge}
+                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 shadow-sm"
+                >
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full mb-3">
+                    <BadgeCheck className="w-3.5 h-3.5" />
+                    <span>{item.badge}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                  <p className="mt-3 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    {item.meta}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Sharp Lightbox Modal */}
           {previewProof && (
             <div
               onClick={() => setPreviewProof(null)}
-              className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-w-4xl w-full border-2 border-zinc-100 bg-[#111111] text-white"
+                className="relative max-w-4xl w-full rounded-2xl overflow-hidden bg-[#0B0F19] border border-slate-700 shadow-2xl"
               >
-                <div className="px-4 py-3 border-b border-zinc-800 flex items-center justify-between font-mono-ed text-xs uppercase tracking-wider">
-                  <span className="text-[#EF4444] font-bold">{previewProof.category}</span>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewProof(null)}
-                    aria-label="Close preview"
-                    className="border border-zinc-600 hover:border-white p-1 text-white"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewProof(null)}
+                  aria-label="Close preview"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-[#0055FF] text-white inline-flex items-center justify-center transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
                 <img
                   src={previewProof.screenshotUrl}
                   alt={previewProof.title}
-                  className="w-full h-auto max-h-[72vh] object-contain bg-black"
+                  className="w-full h-auto max-h-[75vh] object-contain bg-[#050B24]"
                 />
-                <div className="p-5 border-t border-zinc-800">
-                  <h3 className="font-serif text-xl font-bold">{previewProof.title}</h3>
-                  <p className="mt-1.5 text-sm text-zinc-300 leading-relaxed">
+                <div className="p-5 border-t border-slate-800 text-white">
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
+                    {previewProof.category}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-extrabold mt-1">{previewProof.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
                     {previewProof.description}
                   </p>
                 </div>
@@ -369,24 +754,29 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         </section>
       )}
 
-      {/* SECTION 03 // LATEST NEWSROOM DISPATCHES */}
+      {/* 6. THE JOURNAL — LATEST LIVE ARTICLES FROM MONGODB */}
       {journalPosts.length > 0 && (
-        <section id="journal" className="border-b-2 border-zinc-900 dark:border-zinc-700 py-14 sm:py-20">
+        <section
+          id="journal"
+          className="pf-reveal bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
+        >
           <div className="max-w-newspaper mx-auto px-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-900 dark:border-zinc-700 pb-4 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-1.5">
-                  SECTION // 03 — NEWSROOM DISPATCHES
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
-                  Latest Published Reports
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                  <span>The Journal &amp; News</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Latest Reports, Updates &amp; Stories.
                 </h2>
               </div>
               <Link
                 href="/news"
-                className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-white underline decoration-[#B91C1C] decoration-2 underline-offset-4 hover:text-[#B91C1C]"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0055FF] text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
               >
-                Enter Full News Portal
+                <span>Open Full News Portal</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#0055FF]" />
               </Link>
             </div>
 
@@ -395,29 +785,30 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 <Link
                   key={art._id}
                   href={`/article/${art.slug}`}
-                  className="ed-card group border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] flex flex-col"
+                  className="pf-card-lift group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] flex flex-col"
                 >
-                  <div className="aspect-[16/10] bg-zinc-200 dark:bg-zinc-900 overflow-hidden border-b border-zinc-900 dark:border-zinc-700">
+                  <div className="aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <NewsImage
                       src={art.featuredImage}
                       alt={art.title}
                       category={art.category}
                       slug={art.slug}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
-                    <span className="font-mono-ed text-[10px] font-bold uppercase tracking-[0.18em] text-[#B91C1C]">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0055FF]">
                       {art.category}
                     </span>
-                    <h3 className="mt-1.5 font-serif text-xl font-bold leading-snug text-[#111111] dark:text-[#F4F3EF] group-hover:text-[#B91C1C] transition-colors line-clamp-2">
+                    <h3 className="mt-1.5 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] transition-colors leading-snug line-clamp-2">
                       {art.title}
                     </h3>
-                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 flex-1">
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 flex-1">
                       {art.excerpt}
                     </p>
-                    <span className="mt-4 font-mono-ed text-[11px] font-bold uppercase tracking-wider underline underline-offset-4 text-zinc-900 dark:text-zinc-200 group-hover:text-[#B91C1C]">
-                      Read Dispatch
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0055FF]">
+                      <span>Read Article</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </Link>
@@ -427,46 +818,51 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         </section>
       )}
 
-      {/* SECTION 04 // FAQ LEDGER */}
-      <section className="border-b-2 border-zinc-900 dark:border-zinc-700 py-14 sm:py-20">
+      {/* 7. FAQ ACCORDION ("Questions, Answered.") */}
+      <section className="pf-reveal bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24">
         <div className="max-w-newspaper mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-4">
-              <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-1.5">
-                SECTION // 04 — FAQ
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-                Protocol &amp; Common Questions
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>Quick Answers</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Common Questions.
               </h2>
-              <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-400 leading-relaxed">
-                Straight answers about verified work proof, newsroom structure, and direct contact.
+              <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Quick answers about my work, portfolio tools, news archive, and how to connect with
+                me directly.
               </p>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors"
+              >
+                <span>Ask Directly</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-8 border-t border-zinc-900 dark:border-zinc-700 divide-y divide-zinc-900 dark:divide-zinc-700">
+            <div className="lg:col-span-7 space-y-3">
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.code}>
+                  <div
+                    key={item.q}
+                    className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden"
+                  >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="w-full flex items-center justify-between gap-4 py-4 text-left"
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-900 dark:text-white"
                     >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono-ed text-xs font-bold text-[#B91C1C] shrink-0">
-                          {item.code}
-                        </span>
-                        <span className="font-serif text-lg sm:text-xl font-bold text-[#111111] dark:text-[#F4F3EF]">
-                          {item.q}
-                        </span>
-                      </span>
-                      <span className="border border-zinc-900 dark:border-zinc-600 p-1 shrink-0">
-                        {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      <span>{item.q}</span>
+                      <span className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 text-[#0055FF]">
+                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                       </span>
                     </button>
                     {isOpen && (
-                      <div className="pb-5 pl-11 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      <div className="px-5 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                         {item.a}
                       </div>
                     )}
@@ -478,39 +874,74 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         </div>
       </section>
 
-      {/* SECTION 05 // SHARP MONOCHROME DIRECT CONTACT BLOCK */}
-      <section className="max-w-newspaper mx-auto px-4 pt-14">
-        <div className="border-2 border-zinc-900 dark:border-zinc-700 bg-[#111111] text-[#F6F4EF] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#EF4444] mb-2">
-              SECTION // 05 — DIRECT DESK
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold leading-tight text-white">
-              Need help resolving a fake page, harassment report, or building a web platform?
+      {/* 8. BOTTOM DARK NAVY CTA BANNER + SCROLLING MARQUEE TICKER */}
+      <section className="pf-reveal max-w-newspaper mx-auto px-4 pt-4">
+        <div className="rounded-[2rem] bg-[#000422] text-white overflow-hidden shadow-2xl border border-blue-900/40">
+          <div className="px-6 py-12 sm:px-12 sm:py-16 text-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/15 border border-blue-400/30 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-4">
+              Next Step
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Need help with a fake page, harassment case, or website?
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-zinc-300">
-              Send your details directly through the contact desk or connect via official Facebook.
+            <p className="mt-3 text-sm sm:text-base text-slate-300">
+              Send a message directly or reach out on Facebook to discuss your case or project.
             </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Talk to Me</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={quickChatUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{quickChatLabel}</span>
+              </a>
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-colors"
+              >
+                <span>Facebook Profile</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <Link
-              href="/contact"
-              className="bg-[#B91C1C] hover:bg-[#991B1B] text-white font-mono-ed text-xs font-bold uppercase tracking-[0.16em] px-6 py-3.5 border border-[#B91C1C] transition-colors"
-            >
-              Open Contact Desk
-            </Link>
-            <a
-              href={facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-transparent hover:bg-white hover:text-[#111111] text-white font-mono-ed text-xs font-bold uppercase tracking-[0.16em] px-6 py-3.5 border border-zinc-400 transition-colors"
-            >
-              Official Facebook
-            </a>
+          {/* Infinite Scrolling Service Marquee */}
+          <div className="border-t border-white/10 bg-[#050C38] py-3.5 overflow-hidden">
+            <div className="pf-marquee-track gap-8 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-200/80">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+                <span key={`${item}-${i}`} className="inline-flex items-center gap-3 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Subtle Floating Direct Chat Button (non-overlapping with centered bottom dock) */}
+      <a
+        href={quickChatUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Direct ${quickChatLabel}`}
+        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-3 shadow-xl shadow-emerald-900/30 border border-emerald-400/40 transition-all hover:scale-105"
+      >
+        <MessageCircle className="w-4 h-4" />
+        <span className="hidden sm:inline">{quickChatLabel}</span>
+      </a>
     </div>
   );
 }

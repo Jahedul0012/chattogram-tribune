@@ -18,6 +18,9 @@ import {
   AlertCircle,
   CheckCircle2,
   Lock,
+  Eye,
+  Inbox,
+  Mail,
 } from 'lucide-react';
 import { DISTRICTS } from '@/lib/demo';
 import { resolveThemeConfig } from '@/lib/themes';
@@ -75,6 +78,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const [articles, setArticles] = useState([]);
   const [categories, setCategories] = useState([]);
   const [portfolioProjects, setPortfolioProjects] = useState([]);
+  const [messages, setMessages] = useState([]);
   const [settings, setSettings] = useState({});
   const [loadingData, setLoadingData] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -114,11 +118,12 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
   const loadAll = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [artRes, catRes, setRes, portRes] = await Promise.all([
+      const [artRes, catRes, setRes, portRes, msgRes] = await Promise.all([
         fetch('/api/articles?all=1', { cache: 'no-store' }),
         fetch('/api/categories', { cache: 'no-store' }),
         fetch('/api/settings', { cache: 'no-store' }),
         fetch('/api/portfolio', { cache: 'no-store' }),
+        fetch('/api/contact', { cache: 'no-store' }),
       ]);
       if (artRes.ok) {
         const d = await artRes.json();
@@ -136,6 +141,10 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
       if (portRes.ok) {
         const d = await portRes.json();
         setPortfolioProjects(d.projects || []);
+      }
+      if (msgRes.ok) {
+        const d = await msgRes.json();
+        setMessages(d.messages || []);
       }
     } finally {
       setLoadingData(false);
@@ -507,6 +516,53 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
         </div>
       )}
 
+      {/* Live Overview Stats Row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-4">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Total Articles
+          </p>
+          <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+            {articles.length}
+          </p>
+        </div>
+        <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-4">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Total Article Views
+          </p>
+          <p className="mt-1 text-2xl font-extrabold text-[#0055FF]">
+            {articles.reduce((sum, a) => sum + Number(a.views || 0), 0).toLocaleString()}
+          </p>
+        </div>
+        <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-4">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Work Proof &amp; Tools
+          </p>
+          <p className="mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+            {portfolioProjects.length}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTab('inbox')}
+          className="text-left border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] bg-white dark:bg-[#111827] rounded-md p-4 transition-colors"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Direct Inbox Messages
+          </p>
+          <div className="mt-1 flex items-center gap-2">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              {messages.length}
+            </span>
+            {messages.filter((m) => m.status === 'new').length > 0 && (
+              <span className="rounded-full bg-[var(--accent)] text-white text-[10px] font-bold px-2 py-0.5">
+                {messages.filter((m) => m.status === 'new').length} New
+              </span>
+            )}
+          </div>
+        </button>
+      </div>
+
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 mb-6">
         <button
@@ -520,6 +576,24 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
         >
           <FileText className="w-4 h-4" />
           <span>Articles ({articles.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('inbox')}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded transition-colors ${
+            tab === 'inbox'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }`}
+        >
+          <Inbox className="w-4 h-4" />
+          <span>
+            Inbox ({messages.length}
+            {messages.filter((m) => m.status === 'new').length > 0
+              ? ` · ${messages.filter((m) => m.status === 'new').length} new`
+              : ''}
+            )
+          </span>
         </button>
         <button
           type="button"
@@ -887,6 +961,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
                     <th className="py-3 px-4">Headline</th>
                     <th className="py-3 px-4">Section</th>
                     <th className="py-3 px-4">District</th>
+                    <th className="py-3 px-4">Views</th>
                     <th className="py-3 px-4">Date</th>
                     <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-4 text-right">Actions</th>
@@ -895,7 +970,7 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-[#111827]">
                   {loadingData ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-slate-500">
+                      <td colSpan={7} className="py-8 text-center text-slate-500">
                         Loading articles...
                       </td>
                     </tr>
@@ -939,6 +1014,12 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
                           {art.category.replace(/-/g, ' ')}
                         </td>
                         <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400">{art.district}</td>
+                        <td className="py-3 px-4 text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1">
+                            <Eye className="w-3.5 h-3.5 text-[#0055FF]" />
+                            {Number(art.views || 0).toLocaleString()}
+                          </span>
+                        </td>
                         <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
                           {formatAdminDate(art.publishedAt)}
                         </td>
@@ -1182,6 +1263,30 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                WhatsApp Chat Link (Optional)
+              </label>
+              <input
+                type="url"
+                value={settings.whatsappUrl || ''}
+                onChange={(e) => setSettings({ ...settings, whatsappUrl: e.target.value })}
+                placeholder="https://wa.me/8801XXXXXXXXX"
+                className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Telegram Link (Optional)
+              </label>
+              <input
+                type="url"
+                value={settings.telegramUrl || ''}
+                onChange={(e) => setSettings({ ...settings, telegramUrl: e.target.value })}
+                placeholder="https://t.me/yourusername"
+                className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 X (Twitter) URL
               </label>
               <input
@@ -1338,6 +1443,127 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
         </form>
       )}
 
+      {/* INBOX TAB */}
+      {tab === 'inbox' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+              Direct Contact &amp; Case Inquiries ({messages.length})
+            </h2>
+            <button
+              type="button"
+              onClick={loadAll}
+              className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:underline"
+            >
+              Refresh Inbox
+            </button>
+          </div>
+
+          {messages.length === 0 ? (
+            <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] rounded-md p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              No inquiries received yet. Messages submitted at /contact will appear here.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {messages.map((msg) => (
+                <div
+                  key={msg._id}
+                  className={`border rounded-md p-5 bg-white dark:bg-[#111827] ${
+                    msg.status === 'new'
+                      ? 'border-[#0055FF]/60 dark:border-blue-600/60'
+                      : 'border-slate-200 dark:border-slate-800'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span
+                          className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                            msg.status === 'new'
+                              ? 'bg-[#0055FF] text-white'
+                              : msg.status === 'resolved'
+                                ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          }`}
+                        >
+                          {msg.status}
+                        </span>
+                        <span className="text-[11px] font-bold text-[var(--accent)]">
+                          {msg.serviceType}
+                        </span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {formatAdminDate(msg.createdAt)}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                        {msg.subject}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                        From <strong>{msg.name}</strong> &middot;{' '}
+                        <a href={`mailto:${msg.email}`} className="underline hover:text-[#0055FF]">
+                          {msg.email}
+                        </a>
+                        {msg.contactHandle ? <> &middot; Direct: {msg.contactHandle}</> : null}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
+                        className="inline-flex items-center gap-1 rounded bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-bold px-3 py-1.5"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Reply</span>
+                      </a>
+                      {msg.status !== 'resolved' && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const res = await fetch('/api/contact', {
+                              method: 'PATCH',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({ id: msg._id, status: 'resolved' }),
+                            });
+                            if (res.ok) {
+                              notify('success', 'Inquiry marked as resolved.');
+                              await loadAll();
+                            }
+                          }}
+                          className="rounded border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-xs font-bold px-3 py-1.5"
+                        >
+                          Mark Resolved
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!window.confirm('Delete this inquiry?')) return;
+                          const res = await fetch(`/api/contact?id=${encodeURIComponent(msg._id)}`, {
+                            method: 'DELETE',
+                          });
+                          if (res.ok) {
+                            notify('success', 'Inquiry deleted.');
+                            await loadAll();
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline px-2 py-1.5"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                    {msg.message}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* PORTFOLIO TAB */}
       {tab === 'portfolio' && (
         <div className="space-y-6">
@@ -1407,9 +1633,26 @@ export default function AdminDashboard({ initialAuthenticated, initialDemoMode }
                   type="text"
                   value={projForm.category}
                   onChange={(e) => setProjForm({ ...projForm, category: e.target.value })}
-                  placeholder="Web Platform, Automation Tool, etc."
+                  placeholder="Fake Page Removed, Harassment Issue Solved, My Tools & Projects"
                   className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded px-3 py-2 text-sm"
                 />
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {[
+                    'Fake Page Removed',
+                    'Harassment Issue Solved',
+                    'My Tools & Projects',
+                    'Web Platform',
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setProjForm({ ...projForm, category: preset })}
+                      className="text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-[#0055FF] hover:text-white text-slate-700 dark:text-slate-300 px-2.5 py-0.5 transition-colors"
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
