@@ -151,19 +151,25 @@ export default async function RootLayout({ children }) {
       <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 select-none">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
         <ContentProtection siteName={settings?.siteName || 'Jahedul Islam Hridoy'} />
-        {(settings?.watermarkMode || 'both') !== 'off' &&
-          (settings?.watermarkMode === 'background' || (settings?.watermarkMode || 'both') === 'both') &&
+        {(settings?.watermarkMode || 'background') !== 'off' &&
+          (settings?.watermarkMode === 'background' || (settings?.watermarkMode || 'background') === 'both') &&
           (settings?.watermarkUrl || '/watermark.jpg') && (
             <div
               aria-hidden="true"
-              style={{ height: '100lvh', transform: 'translate3d(0, 0, 0)' }}
-              className="pointer-events-none select-none fixed top-0 left-0 right-0 z-30 flex items-center justify-center overflow-hidden will-change-transform"
+              style={{
+                position: 'fixed',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%) translateZ(0)',
+                pointerEvents: 'none',
+              }}
+              className="select-none z-20 flex items-center justify-center"
             >
               <img
                 src={settings?.watermarkUrl || '/watermark.jpg'}
                 alt=""
-                style={{ opacity: Number(settings?.watermarkOpacity ?? 0.11) }}
-                className="w-[84vw] max-w-[640px] sm:max-w-[680px] aspect-square rounded-full object-cover"
+                style={{ opacity: Math.min(Number(settings?.watermarkOpacity ?? 0.08), 0.12) }}
+                className="w-[72vw] max-w-[560px] aspect-square rounded-full object-cover"
               />
             </div>
           )}
