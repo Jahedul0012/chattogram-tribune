@@ -200,24 +200,31 @@ export default async function RootLayout({ children }) {
         {(settings?.watermarkMode || 'background') !== 'off' &&
           (settings?.watermarkMode === 'background' || (settings?.watermarkMode || 'background') === 'both') &&
           (settings?.watermarkUrl || '/watermark.jpg') && (
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'fixed',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%) translateZ(0)',
-                pointerEvents: 'none',
-              }}
-              className="select-none z-20 flex items-center justify-center"
-            >
-              <img
-                src={settings?.watermarkUrl || '/watermark.jpg'}
-                alt=""
-                style={{ opacity: Math.min(Number(settings?.watermarkOpacity ?? 0.08), 0.12) }}
-                className="w-[72vw] max-w-[560px] aspect-square rounded-full object-cover"
+            <>
+              <div
+                id="site-fixed-watermark"
+                aria-hidden="true"
+                className="site-watermark-fixed"
+              >
+                <img
+                  src={settings?.watermarkUrl || '/watermark.jpg'}
+                  alt=""
+                  draggable={false}
+                  decoding="sync"
+                  style={{
+                    opacity: Math.min(Number(settings?.watermarkOpacity ?? 0.08), 0.12),
+                    width: 'min(72vw, 520px)',
+                    height: 'min(72vw, 520px)',
+                  }}
+                  className="shrink-0 rounded-full object-cover select-none pointer-events-none"
+                />
+              </div>
+              <script
+                dangerouslySetInnerHTML={{
+                  __html: `(function(){try{var el=document.getElementById('site-fixed-watermark');if(!el)return;var lastW=window.innerWidth;var lock=function(){el.style.height=window.innerHeight+'px';};lock();window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-lastW)>2){lastW=window.innerWidth;lock();}},{passive:true});window.addEventListener('orientationchange',function(){setTimeout(function(){lastW=window.innerWidth;lock();},250);},{passive:true});}catch(e){}})();`,
+                }}
               />
-            </div>
+            </>
           )}
         <SiteHeader
           settings={settings}
