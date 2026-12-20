@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  X,
   Zap,
 } from 'lucide-react';
 import NewsImage from './NewsImage';
@@ -151,6 +152,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
   const [openFaq, setOpenFaq] = useState(0);
   const [activeNav, setActiveNav] = useState('home');
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [previewProof, setPreviewProof] = useState(null);
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll('.pf-reveal'));
@@ -554,50 +556,71 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
         </div>
       </section>
 
-      {/* 5. PORTFOLIO PREVIEW (If projects added in /admin) */}
+      {/* 5. VERIFIED WORK PROOF SHOWCASE (Live from MongoDB /api/portfolio) */}
       {projects.length > 0 && (
-        <section className="bg-slate-50 dark:bg-[#090D16] py-16 border-b border-slate-200/70 dark:border-slate-800">
+        <section
+          id="work-proof"
+          className="pf-reveal bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
+        >
           <div className="max-w-newspaper mx-auto px-4">
-            <div className="flex items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
-                  <span>Featured Work</span>
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Verified Work Proof</span>
                 </div>
-                <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-                  Tools &amp; Projects Showcase
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Real Cases Resolved &amp; Client Proof
                 </h2>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  Official confirmations for fake page removals and online harassment resolution
+                  (report IDs masked for client privacy).
+                </p>
               </div>
               <Link
                 href="/portfolio"
-                className="text-xs font-extrabold uppercase tracking-wider text-[#0055FF] hover:underline"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0055FF] text-slate-900 dark:text-white text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 self-start transition-colors"
               >
-                View All &rarr;
+                <span>View All Proof ({projects.length})</span>
+                <ArrowUpRight className="w-4 h-4 text-[#0055FF]" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {projects.slice(0, 3).map((proj) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.slice(0, 6).map((proj) => (
                 <div
                   key={proj._id}
-                  className="rounded-2xl overflow-hidden bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col"
+                  onClick={() => proj.screenshotUrl && setPreviewProof(proj)}
+                  role={proj.screenshotUrl ? 'button' : undefined}
+                  tabIndex={proj.screenshotUrl ? 0 : undefined}
+                  onKeyDown={(e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && proj.screenshotUrl) {
+                      e.preventDefault();
+                      setPreviewProof(proj);
+                    }
+                  }}
+                  className="pf-card-lift group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] shadow-sm flex flex-col"
                 >
                   {proj.screenshotUrl && (
-                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                    <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
                       <img
                         src={proj.screenshotUrl}
                         alt={proj.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 shadow">
+                        <BadgeCheck className="w-3 h-3" />
+                        <span>{proj.category}</span>
+                      </span>
+                      <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 text-white text-[10px] font-bold px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        Click to Zoom
+                      </span>
                     </div>
                   )}
                   <div className="p-5 flex-1 flex flex-col">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0055FF]">
-                      {proj.category}
-                    </span>
-                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] transition-colors leading-snug">
                       {proj.title}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2 flex-1">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed flex-1">
                       {proj.description}
                     </p>
                   </div>
@@ -605,6 +628,41 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
               ))}
             </div>
           </div>
+
+          {previewProof && (
+            <div
+              onClick={() => setPreviewProof(null)}
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative max-w-4xl w-full rounded-2xl overflow-hidden bg-[#0B0F19] border border-slate-700 shadow-2xl"
+              >
+                <button
+                  type="button"
+                  onClick={() => setPreviewProof(null)}
+                  aria-label="Close preview"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-[#0055FF] text-white inline-flex items-center justify-center transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <img
+                  src={previewProof.screenshotUrl}
+                  alt={previewProof.title}
+                  className="w-full h-auto max-h-[75vh] object-contain bg-[#050B24]"
+                />
+                <div className="p-5 border-t border-slate-800 text-white">
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
+                    {previewProof.category}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-extrabold mt-1">{previewProof.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                    {previewProof.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
