@@ -38,7 +38,7 @@ export default async function AboutPage() {
     .join('');
 
   return (
-    <div style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}>
+    <div style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}>
       <section className="pf-dot-grid border-b border-slate-200/80 dark:border-slate-800 py-10 sm:py-16">
         <div className="max-w-5xl mx-auto px-4">
           <nav
