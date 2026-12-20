@@ -109,7 +109,7 @@ export default function SiteFooter({ settings }) {
                   {settings?.email || 'contact@jahedulislamhridoy.com'}
                 </a>
               </li>
-              {settings?.phone && (
+              {settings?.phone && !String(settings.phone).includes('0000000') && (
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-[#0055FF] shrink-0" />
                   <span>{settings.phone}</span>
