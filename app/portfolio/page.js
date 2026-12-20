@@ -56,7 +56,7 @@ export default async function PortfolioPage() {
       : 'https://www.facebook.com/h4idoy';
 
   return (
-    <div style={{ fontFamily: "'Manrope', 'Inter', 'Hind Siliguri', system-ui, sans-serif" }}>
+    <div style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}>
       {/* Probfly Dot-Grid Hero */}
       <section className="pf-dot-grid border-b border-slate-200/80 dark:border-slate-800 py-10 sm:py-16">
         <div className="max-w-newspaper mx-auto px-4">
