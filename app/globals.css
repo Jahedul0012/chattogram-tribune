@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --font-serif: 'Newsreader', 'Noto Serif Bengali', 'Hind Siliguri', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+  --font-serif: 'Newsreader', 'Noto Serif Bengali', 'Hind Siliguri', Georgia, serif;
+  --font-sans: 'DM Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
   --accent: #E11D2E;
   --accent-dark: #BE1221;
   --page-bg: #F8FAFC;
@@ -55,7 +56,7 @@ html.dark {
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+    font-family: var(--font-display);
   }
 }
 
