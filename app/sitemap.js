@@ -9,11 +9,20 @@ export default async function sitemap() {
     getCategories(),
   ]);
 
-  const staticRoutes = ['', '/about', '/contact', '/epaper', '/dmca', '/search'].map((route) => ({
-    url: `${baseUrl}${route}`,
+  const staticRoutes = [
+    { path: '', freq: 'hourly', priority: 1.0 },
+    { path: '/portfolio', freq: 'daily', priority: 0.9 },
+    { path: '/news', freq: 'hourly', priority: 0.9 },
+    { path: '/about', freq: 'weekly', priority: 0.85 },
+    { path: '/contact', freq: 'monthly', priority: 0.75 },
+    { path: '/dmca', freq: 'monthly', priority: 0.7 },
+    { path: '/epaper', freq: 'daily', priority: 0.7 },
+    { path: '/search', freq: 'weekly', priority: 0.6 },
+  ].map((item) => ({
+    url: `${baseUrl}${item.path}`,
     lastModified: new Date(),
-    changeFrequency: route === '' ? 'hourly' : 'weekly',
-    priority: route === '' ? 1.0 : 0.7,
+    changeFrequency: item.freq,
+    priority: item.priority,
   }));
 
   const categoryRoutes = categories.map((cat) => ({
