@@ -1,46 +1,29 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BadgeCheck,
-  Briefcase,
-  ChevronRight,
-  Code2,
-  ExternalLink,
-  FolderGit2,
-  Globe,
-  Layers,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
 import { getPortfolioProjects, getSettings } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Portfolio & Work Proof | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
+  title: 'Work Proof & Portfolio | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
-    'Official portfolio & verified work proof of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Fake Page Removals, Harassment Cases Resolved, Web Platforms & Tools.',
+    'Verified work proof archive, resolved fake page and harassment cases, and web engineering projects by Jahedul Islam Hridoy.',
 };
 
-const SKILLS = [
+const CAPABILITIES = [
   {
-    icon: ShieldCheck,
+    code: '01',
     title: 'Fake Page & Harassment Resolution',
-    desc: 'Filing verified evidence through official Meta & platform support channels to resolve impersonation and online harassment.',
-    bg: 'bg-[#DCEBFF] dark:bg-slate-900',
+    desc: 'Structured documentation and official Meta support escalation for impersonation pages and abusive online content.',
   },
   {
-    icon: Code2,
-    title: 'Web & Cloud Engineering',
-    desc: 'Next.js, React, Node.js, MongoDB, Tailwind CSS, Cloudflare WAF & Railway cloud deployments.',
-    bg: 'bg-[#D9F8E5] dark:bg-slate-900',
+    code: '02',
+    title: 'Web Platforms & Security',
+    desc: 'Next.js, React, MongoDB, Cloudflare WAF, strict CSP headers, and DMCA protection architecture.',
   },
   {
-    icon: Layers,
-    title: 'Custom Tools & Digital Creation',
-    desc: 'Building custom utilities like Auto State Maker, digital storytelling, and 26K+ community growth.',
-    bg: 'bg-[#EDE9FE] dark:bg-slate-900',
+    code: '03',
+    title: 'Custom Tools & Digital Media',
+    desc: 'Purpose-built utilities such as Auto State Maker, digital storytelling, and 26K+ audience management.',
   },
 ];
 
@@ -56,85 +39,67 @@ export default async function PortfolioPage() {
       : 'https://www.facebook.com/h4idoy';
 
   return (
-    <div style={{ fontFamily: "'DM Sans', 'Hind Siliguri', system-ui, sans-serif" }}>
-      {/* Probfly Dot-Grid Hero */}
-      <section className="pf-dot-grid border-b border-slate-200/80 dark:border-slate-800 py-10 sm:py-16">
+    <div className="bg-[#F6F4EF] dark:bg-[#0C0C0E] text-[#111111] dark:text-[#F4F3EF]">
+      {/* Asymmetric Editorial Header */}
+      <section className="border-b-2 border-zinc-900 dark:border-zinc-700 py-10 sm:py-14">
         <div className="max-w-newspaper mx-auto px-4">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-6"
-          >
-            <Link href="/" className="hover:text-[#0055FF] font-semibold">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-900 dark:text-slate-100 font-bold">
-              Portfolio &amp; Work Proof
-            </span>
-          </nav>
+          <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+            ARCHIVE // WORK PROOF &amp; PORTFOLIO
+          </p>
 
-          <div className="rounded-[2rem] bg-[#000422] text-white p-6 sm:p-10 shadow-2xl border border-blue-900/40 flex flex-col md:flex-row items-center md:items-start gap-7">
-            <div className="relative pf-float-slow shrink-0">
-              <div
-                aria-hidden="true"
-                className="pf-aura absolute -inset-3 rounded-3xl bg-[#0055FF]/35 blur-xl pointer-events-none"
-              />
-              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-2 border-[#0055FF] bg-slate-900 overflow-hidden shadow-xl flex items-center justify-center">
-                {founderAvatar ? (
-                  <img
-                    src={founderAvatar}
-                    alt={founderName}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="font-black text-4xl text-white">JH</span>
-                )}
-              </div>
-            </div>
-
-            <div className="flex-1 text-center md:text-left min-w-0">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-blue-300 mb-3">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Verified Work Proof &amp; Projects</span>
-              </div>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                {founderName}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+                Verified Work Proof &amp; Projects
               </h1>
               <p
                 style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
-                className="text-lg sm:text-xl font-bold tracking-normal text-blue-300 mt-1"
+                className="text-lg font-bold tracking-normal text-[#B91C1C] mt-1.5"
               >
-                জাহিদুল ইসলাম হৃদয়
+                জাহিদুল ইসলাম হৃদয় — কেস স্টাডি ও প্রজেক্ট আর্কাইভ
               </p>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                {founderRole} &middot; Real client resolutions, fake page removals, harassment cases
-                solved, and custom web platforms.
+              <p className="mt-3 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 max-w-2xl leading-relaxed">
+                {founderRole}. Real client resolutions for fake pages and online harassment,
+                alongside custom web software and digital publishing work.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 transition-all"
+                  className="bg-[#111111] dark:bg-[#F4F3EF] text-[#F6F4EF] dark:text-[#111111] hover:bg-[#B91C1C] dark:hover:bg-[#B91C1C] dark:hover:text-white border border-[#111111] dark:border-[#F4F3EF] font-mono-ed text-xs font-bold uppercase tracking-[0.15em] px-5 py-3 transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>Hire / Contact</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  Contact / Hire
                 </Link>
                 <a
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 transition-all"
+                  className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] underline decoration-[#B91C1C] decoration-2 underline-offset-4 hover:text-[#B91C1C]"
                 >
-                  <span>Facebook (26K+)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  Facebook (26K+)
                 </a>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs font-bold uppercase tracking-wider px-4 py-3 transition-all"
+                  className="font-mono-ed text-xs font-bold uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 underline underline-offset-4 hover:text-[#111111] dark:hover:text-white"
                 >
-                  <span>About Me</span>
+                  About Me
                 </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <div className="w-36 h-36 sm:w-44 sm:h-44 border-2 border-zinc-900 dark:border-zinc-700 bg-zinc-900 overflow-hidden shadow-[5px_5px_0px_#111111] dark:shadow-[5px_5px_0px_#B91C1C]">
+                {founderAvatar ? (
+                  <img
+                    src={founderAvatar}
+                    alt={founderName}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center font-serif text-4xl font-bold text-white">
+                    JH
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -142,26 +107,22 @@ export default async function PortfolioPage() {
       </section>
 
       <div className="max-w-newspaper mx-auto px-4 py-12 sm:py-16">
-        {/* Work Proof & Projects Grid */}
+        {/* Case Studies & Work Proof Grid */}
         <section className="mb-16">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-zinc-900 dark:border-zinc-700 pb-3 mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Verified Proof &amp; Case Studies</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                My Work &amp; Resolved Cases
-              </h2>
+              <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C]">
+                01 — VERIFIED CASE RECORDS
+              </p>
+              <h2 className="font-serif text-3xl font-bold mt-1">My Work &amp; Resolved Cases</h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-4 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-              <Sparkles className="w-3.5 h-3.5 text-[#0055FF]" />
-              <span>{projects.length} Published Items</span>
+            <span className="font-mono-ed text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              TOTAL RECORDS: {projects.length}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((proj) => {
+            {projects.map((proj, idx) => {
               const tags = String(proj.techStack || '')
                 .split(',')
                 .map((t) => t.trim())
@@ -170,61 +131,49 @@ export default async function PortfolioPage() {
               return (
                 <article
                   key={proj._id}
-                  className="pf-card-lift rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex flex-col"
+                  className="ed-card border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] flex flex-col"
                 >
-                  <div className="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-200 dark:border-slate-800">
-                    {proj.screenshotUrl ? (
-                      <img
-                        src={proj.screenshotUrl}
-                        alt={proj.title}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-gradient-to-br from-slate-900 to-slate-800 p-4 text-center">
-                        <FolderGit2 className="w-10 h-10 text-[#0055FF] mb-2 opacity-80" />
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                          {proj.category || 'Project'}
-                        </span>
-                      </div>
-                    )}
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 shadow">
-                      <BadgeCheck className="w-3 h-3" />
-                      <span>{proj.category || 'Work Proof'}</span>
+                  <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono-ed text-[10px] font-bold uppercase tracking-widest">
+                    <span className="text-[#B91C1C]">RECORD 0{idx + 1}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400">
+                      {proj.category || 'Work Proof'}
                     </span>
                   </div>
 
+                  {proj.screenshotUrl && (
+                    <div className="aspect-[16/10] bg-zinc-950 overflow-hidden border-b border-zinc-900 dark:border-zinc-700">
+                      <img
+                        src={proj.screenshotUrl}
+                        alt={proj.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+
                   <div className="p-5 flex-1 flex flex-col">
-                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-2">
+                    <h3 className="font-serif text-xl font-bold leading-snug mb-2">
                       {proj.title}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed flex-1">
                       {proj.description}
                     </p>
 
                     {tags.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-0.5"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 font-mono-ed text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        {tags.join('  /  ')}
+                      </p>
                     )}
 
                     {(proj.liveUrl || proj.githubUrl) && (
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-4 font-mono-ed text-xs uppercase tracking-wider">
                         {proj.liveUrl && (
                           <a
                             href={proj.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0055FF] hover:underline"
+                            className="font-bold text-[#B91C1C] underline underline-offset-4"
                           >
-                            <Globe className="w-3.5 h-3.5" />
-                            <span>Live Demo</span>
+                            Live Link
                           </a>
                         )}
                         {proj.githubUrl && (
@@ -232,10 +181,9 @@ export default async function PortfolioPage() {
                             href={proj.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-[#0055FF]"
+                            className="font-bold text-zinc-800 dark:text-zinc-200 underline underline-offset-4 hover:text-[#B91C1C]"
                           >
-                            <Code2 className="w-3.5 h-3.5" />
-                            <span>Source</span>
+                            Source
                           </a>
                         )}
                       </div>
@@ -247,35 +195,30 @@ export default async function PortfolioPage() {
           </div>
         </section>
 
-        {/* Core Skills Bento */}
+        {/* Capabilities Ledger */}
         <section>
-          <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
-            <span>Capabilities</span>
+          <div className="border-b border-zinc-900 dark:border-zinc-700 pb-3 mb-8">
+            <p className="font-mono-ed text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C]">
+              02 — CAPABILITIES
+            </p>
+            <h2 className="font-serif text-3xl font-bold mt-1">Core Technical Areas</h2>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6">
-            Core Focus Areas
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {SKILLS.map((skill) => {
-              const Icon = skill.icon;
-              return (
-                <div
-                  key={skill.title}
-                  className={`pf-card-lift rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 ${skill.bg}`}
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 text-[#0055FF] shadow-sm flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
-                    {skill.title}
-                  </h3>
-                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {skill.desc}
-                  </p>
-                </div>
-              );
-            })}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CAPABILITIES.map((cap) => (
+              <div
+                key={cap.code}
+                className="border border-zinc-900 dark:border-zinc-700 bg-white dark:bg-[#141417] p-6"
+              >
+                <p className="font-mono-ed text-xs font-bold text-[#B91C1C] mb-2">
+                  AREA // {cap.code}
+                </p>
+                <h3 className="font-serif text-xl font-bold mb-2">{cap.title}</h3>
+                <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  {cap.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </div>
