@@ -169,10 +169,12 @@ export default async function AboutPage() {
               <Mail className="w-4 h-4 text-[#0055FF]" />
               <span>{settings.email}</span>
             </p>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 flex items-center gap-2">
-              <Phone className="w-4 h-4 text-[#0055FF]" />
-              <span>{settings.phone}</span>
-            </p>
+            {settings.phone && !String(settings.phone).includes('0000000') && (
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#0055FF]" />
+                <span>{settings.phone}</span>
+              </p>
+            )}
             <Link
               href="/dmca"
               className="inline-block mt-3 text-xs font-extrabold uppercase tracking-wider text-[#0055FF] hover:underline"
