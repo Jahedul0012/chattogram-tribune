@@ -86,7 +86,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             : 'bg-white/95 dark:bg-[#050A1F]/95 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60'
         }`}
       >
-        <div className="max-w-newspaper mx-auto px-4 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+        <div className="max-w-newspaper mx-auto px-4 min-h-[72px] sm:min-h-[82px] py-2 flex items-center justify-between gap-3">
           {/* Left: Clean Menu Pill + DMCA Badge */}
           <div className="flex items-center gap-2.5">
             <button
@@ -114,17 +114,20 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             </a>
           </div>
 
-          {/* Center: Crisp Brand Logo + Bangla Name */}
+          {/* Center: Large Classic Times New Roman Name + Bangla Name */}
           <Link
             href="/"
-            className="flex flex-col items-center text-center group focus:outline-none min-w-0"
+            className="flex flex-col items-center text-center group focus:outline-none min-w-0 py-1"
           >
-            <span className="text-lg sm:text-2xl font-extrabold tracking-tight leading-none text-[#050A1F] dark:text-white truncate">
+            <span
+              style={{ fontFamily: "'Times New Roman', Times, Georgia, serif" }}
+              className="text-2xl sm:text-3xl md:text-[38px] font-bold tracking-tight leading-none text-[#050A1F] dark:text-white truncate"
+            >
               Jahedul Islam <span className="text-[#0055FF]">Hridoy</span>
             </span>
             <span
               style={{ fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', serif" }}
-              className="mt-0.5 text-xs sm:text-sm font-bold tracking-normal text-slate-600 dark:text-slate-300 leading-tight"
+              className="mt-1 text-xs sm:text-sm font-bold tracking-normal text-slate-600 dark:text-slate-300 leading-tight"
             >
               জাহিদুল ইসলাম হৃদয়
             </span>
