@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   BadgeCheck,
   Code2,
@@ -148,6 +149,42 @@ const MARQUEE_ITEMS = [
 
 export default function ProbflyHome({ settings = {}, latestArticles = [], projects = [] }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeNav, setActiveNav] = useState('home');
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll('.pf-reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    nodes.forEach((el) => io.observe(el));
+
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      setShowTopBtn(y > 380);
+      const servicesEl = document.getElementById('services');
+      const journalEl = document.getElementById('journal');
+      const sTop = servicesEl ? servicesEl.offsetTop - 220 : Infinity;
+      const jTop = journalEl ? journalEl.offsetTop - 220 : Infinity;
+      if (y >= jTop) setActiveNav('journal');
+      else if (y >= sTop) setActiveNav('services');
+      else setActiveNav('home');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   const founderName = settings?.founderName || 'Jahedul Islam Hridoy';
   const founderAvatar = (settings?.founderAvatar || '').trim();
@@ -234,12 +271,17 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
           {/* Portrait + Floating Service Tags Stage */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 max-w-5xl mx-auto">
             {/* Left Floating Tags */}
-            <div className="hidden lg:flex flex-col items-end gap-3 lg:col-span-4">
+            <div className="hidden lg:flex flex-col items-end gap-3.5 lg:col-span-4">
               {FLOATING_TAGS_LEFT.map((tag, i) => (
                 <span
                   key={tag}
-                  style={{ marginRight: `${(i % 2) * 24}px` }}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-sm"
+                  style={{
+                    marginRight: `${(i % 2) * 26}px`,
+                    animationDelay: `${i * 0.65}s`,
+                  }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
+                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
                 >
                   <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
                   {tag}
@@ -249,34 +291,45 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
 
             {/* Center Portrait Showcase */}
             <div className="lg:col-span-4 flex flex-col items-center">
-              <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/25 via-sky-200/40 to-transparent dark:from-[#0055FF]/40 dark:via-blue-900/20">
-                <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
-                  {founderAvatar ? (
-                    <img
-                      src={founderAvatar}
-                      alt={founderName}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
-                      JH
-                    </div>
-                  )}
-                </div>
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F] text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-lg border border-blue-500/40 inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Available for Projects</span>
+              <div className="relative pf-float-slow">
+                <div
+                  aria-hidden="true"
+                  className="pf-aura absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-[#0055FF]/35 via-sky-400/25 to-violet-500/30 blur-2xl pointer-events-none"
+                />
+                <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/30 via-sky-200/40 to-transparent dark:from-[#0055FF]/45 dark:via-blue-900/20">
+                  <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
+                    {founderAvatar ? (
+                      <img
+                        src={founderAvatar}
+                        alt={founderName}
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
+                        JH
+                      </div>
+                    )}
+                  </div>
+                  <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F]/95 backdrop-blur text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-xl border border-blue-500/40 inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Available for Projects</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Right Floating Tags */}
-            <div className="hidden lg:flex flex-col items-start gap-3 lg:col-span-4">
+            <div className="hidden lg:flex flex-col items-start gap-3.5 lg:col-span-4">
               {FLOATING_TAGS_RIGHT.map((tag, i) => (
                 <span
                   key={tag}
-                  style={{ marginLeft: `${(i % 2) * 24}px` }}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-sm"
+                  style={{
+                    marginLeft: `${(i % 2) * 26}px`,
+                    animationDelay: `${0.4 + i * 0.7}s`,
+                  }}
+                  className={`${
+                    i % 2 === 0 ? 'pf-float-alt' : 'pf-float-slow'
+                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   {tag}
@@ -301,7 +354,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       </section>
 
       {/* 2. MISSION / TRUST STRIP */}
-      <section className="bg-white dark:bg-[#0B0F19] py-14 sm:py-20 border-b border-slate-200/70 dark:border-slate-800">
+      <section className="pf-reveal bg-white dark:bg-[#0B0F19] py-14 sm:py-20 border-b border-slate-200/70 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0055FF] mb-3">
             <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
@@ -349,7 +402,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 <div
                   key={svc.num}
                   style={{ top: `${72 + idx * 18}px` }}
-                  className={`md:sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/5 transition-transform ${svc.bg}`}
+                  className={`md:sticky rounded-3xl p-6 sm:p-10 shadow-2xl border border-black/5 transition-all duration-500 hover:shadow-blue-500/20 ${svc.bg}`}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-8">
@@ -415,7 +468,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       </section>
 
       {/* 4. BENTO GRID: WHY WORK WITH ME */}
-      <section className="bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800">
+      <section className="pf-reveal bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800">
         <div className="max-w-newspaper mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -437,7 +490,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <div className="md:col-span-7 rounded-3xl bg-[#F0F6FF] dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-6 sm:p-8">
+            <div className="pf-card-lift md:col-span-7 rounded-3xl bg-[#F0F6FF] dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-6 sm:p-8">
               <Zap className="w-8 h-8 text-[#0055FF] mb-4" />
               <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
                 End-to-End Execution Without Agencies Slowing You Down
@@ -448,7 +501,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 and reliably.
               </p>
             </div>
-            <div className="md:col-span-5 rounded-3xl bg-[#000422] text-white p-6 sm:p-8 flex flex-col justify-between">
+            <div className="pf-card-lift md:col-span-5 rounded-3xl bg-[#000422] text-white p-6 sm:p-8 flex flex-col justify-between">
               <Layers className="w-8 h-8 text-blue-400 mb-4" />
               <div>
                 <h3 className="text-xl font-extrabold mb-2">Core Stack &amp; Focus</h3>
@@ -466,7 +519,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 </div>
               </div>
             </div>
-            <div className="md:col-span-5 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+            <div className="pf-card-lift md:col-span-5 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
               <ShieldCheck className="w-8 h-8 text-emerald-600 mb-3" />
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
                 Security-Hardened Architecture
@@ -476,7 +529,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 magic-byte verified uploads.
               </p>
             </div>
-            <div className="md:col-span-7 rounded-3xl bg-[#F5F3FF] dark:bg-slate-900 border border-violet-100 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pf-card-lift md:col-span-7 rounded-3xl bg-[#F5F3FF] dark:bg-slate-900 border border-violet-100 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <Globe className="w-8 h-8 text-violet-600 mb-3" />
                 <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-1.5">
@@ -556,7 +609,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       {journalPosts.length > 0 && (
         <section
           id="journal"
-          className="bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
+          className="pf-reveal bg-white dark:bg-[#0B0F19] py-16 sm:py-24 border-b border-slate-200/70 dark:border-slate-800"
         >
           <div className="max-w-newspaper mx-auto px-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -583,7 +636,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 <Link
                   key={art._id}
                   href={`/article/${art.slug}`}
-                  className="group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] transition-all flex flex-col"
+                  className="pf-card-lift group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] flex flex-col"
                 >
                   <div className="aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <NewsImage
@@ -617,7 +670,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       )}
 
       {/* 7. FAQ ACCORDION ("Questions, Answered.") */}
-      <section className="bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24">
+      <section className="pf-reveal bg-slate-50 dark:bg-[#090D16] py-16 sm:py-24">
         <div className="max-w-newspaper mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
@@ -673,7 +726,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       </section>
 
       {/* 8. BOTTOM DARK NAVY CTA BANNER + SCROLLING MARQUEE TICKER */}
-      <section className="max-w-newspaper mx-auto px-4 pt-4">
+      <section className="pf-reveal max-w-newspaper mx-auto px-4 pt-4">
         <div className="rounded-[2rem] bg-[#000422] text-white overflow-hidden shadow-2xl border border-blue-900/40">
           <div className="px-6 py-12 sm:px-12 sm:py-16 text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/15 border border-blue-400/30 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-4">
@@ -724,45 +777,68 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       {/* 9. PROBFLY SIGNATURE FLOATING FROSTED-GLASS BOTTOM PILL DOCK */}
       <nav
         aria-label="Quick floating navigation"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] transition-all duration-500"
       >
-        <div className="flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#050A1F]/85 backdrop-blur-md border border-white/15 px-2 py-1.5 shadow-2xl text-[11px] font-bold uppercase tracking-wider text-slate-200">
+        <div className="flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#050A1F]/80 backdrop-blur-xl border border-white/20 px-2 py-1.5 shadow-[0_16px_44px_-8px_rgba(0,85,255,0.45)] text-[11px] font-bold uppercase tracking-wider text-slate-200">
           <Link
             href="/"
-            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className={`px-3 py-2 rounded-full transition-all duration-300 ${
+              activeNav === 'home'
+                ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
+                : 'hover:bg-white/10 hover:text-white'
+            }`}
           >
             Home
           </Link>
           <a
             href="#services"
-            className="hidden sm:inline-block px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className={`hidden sm:inline-block px-3 py-2 rounded-full transition-all duration-300 ${
+              activeNav === 'services'
+                ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
+                : 'hover:bg-white/10 hover:text-white'
+            }`}
           >
             Services
           </a>
           <Link
             href="/portfolio"
-            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300"
           >
             Portfolio
           </Link>
           <Link
             href="/news"
-            className="px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className={`px-3 py-2 rounded-full transition-all duration-300 ${
+              activeNav === 'journal'
+                ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
+                : 'hover:bg-white/10 hover:text-white'
+            }`}
           >
             News
           </Link>
           <Link
             href="/about"
-            className="hidden sm:inline-block px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className="hidden sm:inline-block px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300"
           >
             About
           </Link>
           <Link
             href="/contact"
-            className="px-4 py-2 rounded-full bg-white text-[#050A1F] hover:bg-[#0055FF] hover:text-white transition-colors whitespace-nowrap"
+            className="px-4 py-2 rounded-full bg-white text-[#050A1F] hover:bg-[#0055FF] hover:text-white transition-all duration-300 hover:scale-105 whitespace-nowrap"
           >
             Talk to Me
           </Link>
+          {showTopBtn && (
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll to top"
+              title="Back to top"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#0055FF] text-white inline-flex items-center justify-center transition-all duration-300"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </nav>
     </div>
