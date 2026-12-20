@@ -148,7 +148,7 @@ export default async function RootLayout({ children }) {
         />
         <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" async />
       </head>
-      <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200 select-none">
+      <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 select-none">
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
         <ContentProtection siteName={settings?.siteName || 'Jahedul Islam Hridoy'} />
         {(settings?.watermarkMode || 'both') !== 'off' &&
