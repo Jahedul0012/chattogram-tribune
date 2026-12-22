@@ -205,6 +205,84 @@ html.dark .pf-dot-grid {
   will-change: transform;
 }
 
+/* Smooth multi-axis floating / gliding motion for Hero Work Proof cards */
+@keyframes pf-proof-orbit-1 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes pf-proof-orbit-2 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(1.3deg);
+  }
+  50% {
+    transform: translate3d(10px, 12px, 0) rotate(-1.3deg);
+  }
+}
+
+@keyframes pf-proof-orbit-3 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(10px, -13px, 0) rotate(-1.1deg);
+  }
+}
+
+@keyframes pf-proof-orbit-4 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(-10px, 13px, 0) rotate(1.4deg);
+  }
+}
+
+.pf-proof-orbit-1 {
+  animation: pf-proof-orbit-1 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-proof-orbit-2 {
+  animation: pf-proof-orbit-2 6.0s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-proof-orbit-3 {
+  animation: pf-proof-orbit-3 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-proof-orbit-4 {
+  animation: pf-proof-orbit-4 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pf-proof-orbit-1:hover,
+.pf-proof-orbit-2:hover,
+.pf-proof-orbit-3:hover,
+.pf-proof-orbit-4:hover {
+  animation-play-state: paused;
+}
+
+.pf-proof-marquee {
+  display: flex;
+  width: max-content;
+  animation: pf-marquee 24s linear infinite;
+}
+
+.pf-proof-marquee:hover {
+  animation-play-state: paused;
+}
+
 .pf-aura {
   animation: pf-aura-breathe 8s ease-in-out infinite;
   will-change: transform, opacity;
