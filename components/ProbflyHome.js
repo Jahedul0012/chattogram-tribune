@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import NewsImage from './NewsImage';
 
+const HERO_CUTOUT_URL = '/api/media/6b2aa3653aab19c165826ca9';
+
 const FLOATING_TAGS_LEFT = [
   'ACCOUNT RECOVERY',
   'BRAND PROTECTION',
@@ -205,6 +207,9 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
       : 'Messenger';
 
   const journalPosts = (latestArticles || []).slice(0, 6);
+  const heroProofs = (projects || []).filter((p) => p && p.screenshotUrl).slice(0, 6);
+  const leftHeroProofs = [heroProofs[0], heroProofs[2]].filter(Boolean);
+  const rightHeroProofs = [heroProofs[1], heroProofs[4] || heroProofs[3]].filter(Boolean);
 
   return (
     <div
@@ -286,90 +291,180 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
             </a>
           </div>
 
-          {/* Portrait + Floating Service Tags Stage */}
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 max-w-5xl mx-auto">
-            {/* Left Floating Tags */}
-            <div className="hidden lg:flex flex-col items-end gap-3.5 lg:col-span-4">
-              {FLOATING_TAGS_LEFT.map((tag, i) => (
-                <span
-                  key={tag}
+          {/* Probfly-Style Smiling Cutout Portrait + Flying Real Work Proof Cards Stage */}
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 max-w-6xl mx-auto">
+            {/* Left Flying Work Proof Cards Wing */}
+            <div className="hidden lg:flex flex-col items-end gap-4 lg:col-span-4 pr-2">
+              <span
+                style={{ marginRight: '18px', animationDelay: '0.2s' }}
+                className="pf-float-slow inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-1.5 text-[10px] font-extrabold tracking-widest text-slate-800 dark:text-slate-200 shadow-md"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>ACCOUNT RECOVERY &middot; DMCA</span>
+              </span>
+
+              {leftHeroProofs.map((proof, idx) => (
+                <button
+                  key={proof._id}
+                  type="button"
+                  onClick={() => setPreviewProof(proof)}
                   style={{
-                    marginRight: `${(i % 2) * 26}px`,
-                    animationDelay: `${i * 0.65}s`,
+                    marginRight: idx === 0 ? '0px' : '24px',
+                    animationDelay: `${idx * 0.8}s`,
                   }}
                   className={`${
-                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
-                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
+                    idx === 0 ? 'pf-proof-orbit-1' : 'pf-proof-orbit-2'
+                  } group text-left w-full max-w-[300px] rounded-2xl bg-white/95 dark:bg-[#0D152B]/95 backdrop-blur-md border border-slate-200/90 dark:border-blue-500/30 hover:border-[#0055FF] p-2.5 shadow-xl shadow-blue-950/10 transition-colors flex items-center gap-3 cursor-pointer`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
-                  {tag}
-                </span>
+                  <div className="w-16 h-12 rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                    <img
+                      src={proof.screenshotUrl}
+                      alt={proof.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="truncate">{proof.category || 'Work Proof'}</span>
+                    </div>
+                    <p className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] truncate leading-snug mt-0.5">
+                      {proof.title}
+                    </p>
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                      Verified Proof &middot; Click to View
+                    </p>
+                  </div>
+                </button>
               ))}
+
+              <span
+                style={{ marginRight: '8px', animationDelay: '1.1s' }}
+                className="pf-float-alt inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-1.5 text-[10px] font-extrabold tracking-widest text-slate-800 dark:text-slate-200 shadow-md"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>FAKE PAGE TAKEDOWNS</span>
+              </span>
             </div>
 
-            {/* Center Portrait Showcase (rock-steady, no excessive bobbing) */}
+            {/* Center Transparent Smiling Cutout Portrait (Probfly-style studio glow) */}
             <div className="lg:col-span-4 flex flex-col items-center">
-              <div className="relative">
+              <div className="relative flex flex-col items-center">
+                {/* Soft Probfly sky-blue aura glow behind shoulders */}
                 <div
                   aria-hidden="true"
-                  className="pf-aura absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-[#0055FF]/25 via-sky-400/20 to-transparent blur-2xl pointer-events-none"
+                  className="pf-aura absolute top-6 inset-x-2 bottom-4 rounded-full bg-gradient-to-tr from-[#0055FF]/35 via-sky-400/25 to-blue-300/15 blur-3xl pointer-events-none"
                 />
-                <div className="relative p-2 rounded-[2rem] bg-gradient-to-b from-[#0055FF]/25 via-sky-200/30 to-transparent dark:from-[#0055FF]/35 dark:via-blue-900/20">
-                  <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[1.6rem] overflow-hidden border-4 border-white dark:border-slate-900 shadow-2xl bg-slate-900">
-                    {founderAvatar ? (
-                      <img
-                        src={founderAvatar}
-                        alt={founderName}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white">
-                        JH
-                      </div>
-                    )}
-                  </div>
-                  <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050A1F]/95 backdrop-blur text-white text-[11px] font-bold tracking-wider px-4 py-1.5 shadow-xl border border-blue-500/40 inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span>Jahedul Islam Hridoy</span>
-                  </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute bottom-5 w-60 h-60 sm:w-72 sm:h-72 rounded-full border border-[#0055FF]/20 dark:border-blue-400/25 bg-gradient-to-b from-[#0055FF]/10 via-sky-200/15 to-transparent dark:from-[#0055FF]/20 dark:via-blue-900/15 pointer-events-none"
+                />
+
+                {/* Seamless Transparent Cutout Portrait */}
+                <img
+                  src={HERO_CUTOUT_URL}
+                  alt={founderName}
+                  draggable={false}
+                  className="relative z-10 w-64 sm:w-72 md:w-80 h-auto object-contain drop-shadow-[0_20px_35px_rgba(0,85,255,0.22)] select-none pointer-events-none"
+                />
+
+                {/* Anchored Nameplate Pill */}
+                <div className="relative z-20 -mt-5 whitespace-nowrap rounded-full bg-[#050A1F]/95 backdrop-blur-md text-white text-[11px] font-bold tracking-wider px-4 py-2 shadow-xl border border-blue-500/40 inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{founderName}</span>
+                  <span className="text-blue-400">&middot;</span>
+                  <span className="text-blue-300 font-extrabold">
+                    {Math.max(projects.length, 10)}+ Proofs
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Right Floating Tags */}
-            <div className="hidden lg:flex flex-col items-start gap-3.5 lg:col-span-4">
-              {FLOATING_TAGS_RIGHT.map((tag, i) => (
-                <span
-                  key={tag}
+            {/* Right Flying Work Proof Cards Wing */}
+            <div className="hidden lg:flex flex-col items-start gap-4 lg:col-span-4 pl-2">
+              <span
+                style={{ marginLeft: '14px', animationDelay: '0.5s' }}
+                className="pf-float-alt inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-1.5 text-[10px] font-extrabold tracking-widest text-slate-800 dark:text-slate-200 shadow-md"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>HARASSMENT RESOLUTION</span>
+              </span>
+
+              {rightHeroProofs.map((proof, idx) => (
+                <button
+                  key={proof._id}
+                  type="button"
+                  onClick={() => setPreviewProof(proof)}
                   style={{
-                    marginLeft: `${(i % 2) * 26}px`,
-                    animationDelay: `${0.4 + i * 0.7}s`,
+                    marginLeft: idx === 0 ? '24px' : '0px',
+                    animationDelay: `${0.4 + idx * 0.9}s`,
                   }}
                   className={`${
-                    i % 2 === 0 ? 'pf-float-alt' : 'pf-float-slow'
-                  } pf-card-lift inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-2 text-[11px] font-bold tracking-widest text-slate-800 dark:text-slate-200 shadow-md`}
+                    idx === 0 ? 'pf-proof-orbit-3' : 'pf-proof-orbit-4'
+                  } group text-left w-full max-w-[300px] rounded-2xl bg-white/95 dark:bg-[#0D152B]/95 backdrop-blur-md border border-slate-200/90 dark:border-blue-500/30 hover:border-[#0055FF] p-2.5 shadow-xl shadow-blue-950/10 transition-colors flex items-center gap-3 cursor-pointer`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  {tag}
-                </span>
+                  <div className="w-16 h-12 rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                    <img
+                      src={proof.screenshotUrl}
+                      alt={proof.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="truncate">{proof.category || 'Work Proof'}</span>
+                    </div>
+                    <p className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-[#0055FF] truncate leading-snug mt-0.5">
+                      {proof.title}
+                    </p>
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                      Verified Proof &middot; Click to View
+                    </p>
+                  </div>
+                </button>
               ))}
+
+              <span
+                style={{ marginLeft: '16px', animationDelay: '1.3s' }}
+                className="pf-float-slow inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200/90 dark:border-slate-700 px-4 py-1.5 text-[10px] font-extrabold tracking-widest text-slate-800 dark:text-slate-200 shadow-md"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#0055FF]" />
+                <span>WEB PLATFORMS &amp; TOOLS</span>
+              </span>
             </div>
 
-            {/* Mobile Tags Row */}
-            <div className="flex lg:hidden flex-wrap justify-center gap-2.5 mt-5">
-              {[...FLOATING_TAGS_LEFT, ...FLOATING_TAGS_RIGHT].slice(0, 6).map((tag, i) => (
-                <span
-                  key={tag}
-                  style={{ animationDelay: `${i * 0.45}s` }}
-                  className={`${
-                    i % 2 === 0 ? 'pf-float-slow' : 'pf-float-alt'
-                  } inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-200 shadow-md`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
-                  {tag}
-                </span>
-              ))}
-            </div>
+            {/* Mobile Gliding Work Proof Stream */}
+            {heroProofs.length > 0 && (
+              <div className="block lg:hidden mt-4 -mx-4 overflow-hidden py-2">
+                <div className="pf-proof-marquee gap-3 px-4">
+                  {[...heroProofs, ...heroProofs].map((proof, idx) => (
+                    <button
+                      key={`${proof._id}-m-${idx}`}
+                      type="button"
+                      onClick={() => setPreviewProof(proof)}
+                      className="text-left w-[250px] shrink-0 rounded-2xl bg-white/95 dark:bg-[#0D152B]/95 backdrop-blur border border-slate-200 dark:border-blue-500/30 p-2 shadow-lg flex items-center gap-2.5"
+                    >
+                      <div className="w-14 h-10 rounded-xl overflow-hidden bg-slate-900 shrink-0">
+                        <img
+                          src={proof.screenshotUrl}
+                          alt={proof.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
+                          {proof.category}
+                        </span>
+                        <span className="block text-[11px] font-extrabold text-slate-900 dark:text-white truncate">
+                          {proof.title}
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
