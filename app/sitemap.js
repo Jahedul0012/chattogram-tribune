@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://jahedulislamhridoy.com').replace(/\/+$/, '');
   const [articles, categories] = await Promise.all([
-    getArticles({ sort: 'latest', limit: 200 }),
+    getArticles({ sort: 'latest', limit: 200, summaryOnly: true }),
     getCategories(),
   ]);
 

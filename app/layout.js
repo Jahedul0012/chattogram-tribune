@@ -3,6 +3,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ThemeClientInit from '@/components/ThemeClientInit';
 import ContentProtection from '@/components/ContentProtection';
+import NavigationProgress from '@/components/NavigationProgress';
 import { getCategories, getSettings } from '@/lib/data';
 import { formatFullDate } from '@/lib/format';
 import { resolveThemeConfig } from '@/lib/themes';
@@ -55,7 +56,7 @@ export const metadata = {
   },
 };
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function RootLayout({ children }) {
   const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
@@ -195,6 +196,7 @@ export default async function RootLayout({ children }) {
         <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" async />
       </head>
       <body className="font-sans bg-[var(--page-bg)] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 select-none">
+        <NavigationProgress />
         <ThemeClientInit defaultMode={theme.darkModeDefault} />
         <ContentProtection siteName={settings?.siteName || 'Jahedul Islam Hridoy'} />
         {(settings?.watermarkMode || 'background') !== 'off' &&
@@ -210,7 +212,7 @@ export default async function RootLayout({ children }) {
                   src={settings?.watermarkUrl || '/watermark.jpg'}
                   alt=""
                   draggable={false}
-                  decoding="sync"
+                  decoding="async"
                   style={{
                     opacity: Math.min(Number(settings?.watermarkOpacity ?? 0.08), 0.12),
                     width: 'min(72vw, 520px)',

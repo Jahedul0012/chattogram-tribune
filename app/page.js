@@ -1,11 +1,11 @@
 import { getArticles, getPortfolioProjects, getSettings } from '@/lib/data';
 import ProbflyHome from '@/components/ProbflyHome';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [latestArticles, settings, projects] = await Promise.all([
-    getArticles({ sort: 'latest', limit: 6 }),
+    getArticles({ sort: 'latest', limit: 6, summaryOnly: true }),
     getSettings(),
     getPortfolioProjects(),
   ]);
