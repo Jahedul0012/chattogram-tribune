@@ -4,7 +4,7 @@ import { getArticles, getCategories, getCategoryBySlug, getCategoryName } from '
 import { estimateReadTime, formatRelativeTime, formatShortDate } from '@/lib/format';
 import NewsImage from '@/components/NewsImage';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const categories = await getCategories();
@@ -19,8 +19,8 @@ export default async function CategoryPage({ params }) {
   const slug = decodeURIComponent(params.slug).toLowerCase();
   const [categoryInfo, categoryArticles, popularArticles, allCategories] = await Promise.all([
     getCategoryBySlug(slug),
-    getArticles({ category: slug, sort: 'latest' }),
-    getArticles({ sort: 'popular', limit: 6 }),
+    getArticles({ category: slug, sort: 'latest', summaryOnly: true }),
+    getArticles({ sort: 'popular', limit: 6, summaryOnly: true }),
     getCategories(),
   ]);
 
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }) {
           <div className="lg:col-span-8">
             {leadStory && (
               <article className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden mb-7">
-                <Link href={`/article/${leadStory.slug}`} className="group block">
+                <Link href={`/article/${leadStory.slug}`} prefetch={false} className="group block">
                   <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                     <NewsImage
                       src={leadStory.featuredImage}
@@ -85,7 +85,7 @@ export default async function CategoryPage({ params }) {
                   <div className="p-5 sm:p-6">
                     <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider mb-1.5">
                       <span className="text-[var(--accent)]">{leadStory.district}</span>
-                      <span className="text-slate-400">{estimateReadTime(leadStory.body)}</span>
+                      <span className="text-slate-400">{leadStory.readTime || estimateReadTime(leadStory.body)}</span>
                     </div>
                     <h2 className="font-serif text-2xl sm:text-3xl font-extrabold leading-tight text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
                       {leadStory.title}
@@ -109,7 +109,7 @@ export default async function CategoryPage({ params }) {
                     key={article._id}
                     className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
                   >
-                    <Link href={`/article/${article.slug}`} className="group block h-full">
+                    <Link href={`/article/${article.slug}`} prefetch={false} className="group block h-full">
                       <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                         <NewsImage
                           src={article.featuredImage}
@@ -150,8 +150,8 @@ export default async function CategoryPage({ params }) {
 
                 <ol className="divide-y divide-slate-200 dark:divide-slate-800">
                   {popularArticles.map((art, index) => (
-                    <li key={art._id} className="py-3.5 first:pt-1">
-                      <Link href={`/article/${art.slug}`} className="group flex items-start gap-3">
+                    <li key={art._id} className="py-3 first:pt-1">
+                      <Link href={`/article/${art.slug}`} prefetch={false} className="group flex items-start gap-3">
                         <span className="font-serif font-extrabold text-xl leading-none text-[var(--accent)] w-6 shrink-0">
                           {index + 1}
                         </span>
@@ -179,6 +179,7 @@ export default async function CategoryPage({ params }) {
                     <Link
                       key={cat.slug}
                       href={`/category/${cat.slug}`}
+                      prefetch={false}
                       className={`text-xs px-2.5 py-1 rounded border transition-colors ${
                         cat.slug === slug
                           ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
