@@ -12,7 +12,7 @@ import {
 import { getSettings } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Contact & Direct Case Desk',
