@@ -7,7 +7,7 @@ import HeroSection from '@/components/HeroSection';
 import AreaNewsWidget from '@/components/AreaNewsWidget';
 import SectionBlock from '@/components/SectionBlock';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'News Portal & Articles | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
@@ -37,12 +37,14 @@ function getStrictCategoryArticles(allArticles, slug, count = 5) {
 }
 
 export default async function NewsPortalPage() {
-  const [latestArticles, popularArticles, categories, settings] = await Promise.all([
-    getArticles({ sort: 'latest' }),
-    getArticles({ sort: 'popular' }),
+  const [latestArticles, categories, settings] = await Promise.all([
+    getArticles({ sort: 'latest', summaryOnly: true }),
     getCategories(),
     getSettings(),
   ]);
+  const popularArticles = [...latestArticles]
+    .sort((a, b) => Number(b.views || 0) - Number(a.views || 0))
+    .slice(0, 8);
 
   const theme = resolveThemeConfig(settings);
 
@@ -73,6 +75,7 @@ export default async function NewsPortalPage() {
             </div>
             <Link
               href="/epaper"
+              prefetch={false}
               className="rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-[var(--accent)] text-white text-xs font-bold uppercase tracking-wider px-4 py-2 transition-colors"
             >
               Read E-Paper
@@ -83,6 +86,7 @@ export default async function NewsPortalPage() {
           <nav aria-label="News categories" className="flex flex-wrap items-center gap-2">
             <Link
               href="/news"
+              prefetch={false}
               className="rounded-full bg-[var(--accent)] text-white text-xs font-bold px-3.5 py-1.5"
             >
               All Stories ({latestArticles.length})
@@ -91,6 +95,7 @@ export default async function NewsPortalPage() {
               <Link
                 key={cat.slug}
                 href={`/category/${cat.slug}`}
+                prefetch={false}
                 className="rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[var(--accent)] hover:text-[var(--accent)] text-slate-700 dark:text-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors"
               >
                 {cat.name}
