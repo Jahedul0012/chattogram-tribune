@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ChevronRight, ExternalLink, FileWarning, ShieldCheck } from 'lucide-react';
 import { getSettings } from '@/lib/data';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Copyright & DMCA Protection Policy',
@@ -125,4 +125,4 @@ export default async function DmcaPage() {
       </div>
     </div>
   );
-              }
+}
