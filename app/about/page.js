@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { getSettings } from '@/lib/data';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'About Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
