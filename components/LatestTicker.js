@@ -19,6 +19,7 @@ export default function LatestTicker({ articles = [] }) {
               <Link
                 key={`${art._id}-${i}`}
                 href={`/article/${art.slug}`}
+                prefetch={false}
                 className="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">

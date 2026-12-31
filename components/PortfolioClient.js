@@ -130,7 +130,7 @@ export default function PortfolioClient({ projects = [] }) {
         {/* Uploaded Work Proof & DB Projects Grid */}
         {visibleProjects.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-            {visibleProjects.map((proj) => {
+            {visibleProjects.map((proj, idx) => {
               const tags = String(proj.techStack || '')
                 .split(',')
                 .map((t) => t.trim())
@@ -158,6 +158,8 @@ export default function PortfolioClient({ projects = [] }) {
                         <img
                           src={proj.screenshotUrl}
                           alt={proj.title}
+                          loading={idx < 3 ? 'eager' : 'lazy'}
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity">

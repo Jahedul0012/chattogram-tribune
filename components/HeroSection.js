@@ -79,7 +79,7 @@ export default function HeroSection({
           <div className="lg:col-span-3 order-2 lg:order-1 flex flex-col gap-5 lg:border-r lg:border-slate-200 dark:lg:border-slate-800 lg:pr-5">
             {leftFeature && (
               <article>
-                <Link href={`/article/${leftFeature.slug}`} className="group block">
+                <Link href={`/article/${leftFeature.slug}`} prefetch={false} className="group block">
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800 mb-2.5">
                     <NewsImage
                       src={leftFeature.featuredImage}
@@ -109,7 +109,7 @@ export default function HeroSection({
             <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 pt-3 space-y-3">
               {leftSubStories.map((story) => (
                 <article key={story._id} className="pt-3 first:pt-0">
-                  <Link href={`/article/${story.slug}`} className="group block">
+                  <Link href={`/article/${story.slug}`} prefetch={false} className="group block">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] mb-0.5">
                       {getCategoryName(story.category, categories)}
                     </p>
@@ -128,7 +128,7 @@ export default function HeroSection({
           {/* Centre Column */}
           <div className="lg:col-span-6 order-1 lg:order-2">
             <article>
-              <Link href={`/article/${mainLead.slug}`} className="group block">
+              <Link href={`/article/${mainLead.slug}`} prefetch={false} className="group block">
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800 mb-3.5">
                   <NewsImage
                     src={mainLead.featuredImage}
@@ -152,7 +152,7 @@ export default function HeroSection({
                 </p>
                 <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
                   By <span className="font-semibold text-slate-700 dark:text-slate-200">{mainLead.author}</span> &middot;{' '}
-                  {formatRelativeTime(mainLead.publishedAt)} &middot; {estimateReadTime(mainLead.body)}
+                  {formatRelativeTime(mainLead.publishedAt)} &middot; {mainLead.readTime || estimateReadTime(mainLead.body)}
                 </p>
               </Link>
             </article>
@@ -173,7 +173,7 @@ export default function HeroSection({
                   key={card._id}
                   className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
                 >
-                  <Link href={`/article/${card.slug}`} className="group flex flex-row md:flex-col lg:flex-row gap-3.5 p-3.5 h-full">
+                  <Link href={`/article/${card.slug}`} prefetch={false} className="group flex flex-row md:flex-col lg:flex-row gap-3.5 p-3.5 h-full">
                     <div className="w-28 h-24 md:w-full md:h-40 lg:w-32 lg:h-28 shrink-0 overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
                       <NewsImage
                         src={card.featuredImage}
@@ -217,6 +217,7 @@ export default function HeroSection({
             <article className="lg:col-span-8">
               <Link
                 href={`/article/${mainLead.slug}`}
+                prefetch={false}
                 className="group relative block aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-md bg-slate-900 shadow-md"
               >
                 <NewsImage
@@ -245,7 +246,7 @@ export default function HeroSection({
                   </p>
                   <p className="mt-3 text-xs text-slate-300">
                     By <span className="font-semibold text-white">{mainLead.author}</span> &middot;{' '}
-                    {formatRelativeTime(mainLead.publishedAt)} &middot; {estimateReadTime(mainLead.body)}
+                    {formatRelativeTime(mainLead.publishedAt)} &middot; {mainLead.readTime || estimateReadTime(mainLead.body)}
                   </p>
                 </div>
               </Link>
@@ -257,7 +258,7 @@ export default function HeroSection({
                   key={item._id}
                   className="jannah-card flex-1 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
                 >
-                  <Link href={`/article/${item.slug}`} className="group flex gap-3.5 p-3 h-full items-center">
+                  <Link href={`/article/${item.slug}`} prefetch={false} className="group flex gap-3.5 p-3 h-full items-center">
                     <div className="w-28 h-24 shrink-0 overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
                       <NewsImage
                         src={item.featuredImage}
@@ -293,7 +294,7 @@ export default function HeroSection({
                 key={card._id}
                 className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
               >
-                <Link href={`/article/${card.slug}`} className="group block h-full">
+                <Link href={`/article/${card.slug}`} prefetch={false} className="group block h-full">
                   <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                     <NewsImage
                       src={card.featuredImage}
@@ -340,6 +341,7 @@ export default function HeroSection({
           <article className="lg:col-span-7">
             <Link
               href={`/article/${mainLead.slug}`}
+              prefetch={false}
               className="group relative block min-h-[340px] sm:min-h-[430px] lg:h-[464px] w-full overflow-hidden rounded-sm bg-slate-900 shadow-md"
             >
               <NewsImage
@@ -373,7 +375,7 @@ export default function HeroSection({
                   <span className="hidden sm:inline">&bull;</span>
                   <span className="hidden sm:inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    {estimateReadTime(mainLead.body)}
+                    {mainLead.readTime || estimateReadTime(mainLead.body)}
                   </span>
                 </div>
               </div>
@@ -386,6 +388,7 @@ export default function HeroSection({
               <article key={tile._id}>
                 <Link
                   href={`/article/${tile.slug}`}
+                  prefetch={false}
                   className="group relative block h-52 sm:h-56 lg:h-[226px] w-full overflow-hidden rounded-sm bg-slate-900 shadow-sm"
                 >
                   <NewsImage
@@ -428,6 +431,7 @@ export default function HeroSection({
               </div>
               <Link
                 href="/search"
+                prefetch={false}
                 className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:underline"
               >
                 All Stories
@@ -440,7 +444,7 @@ export default function HeroSection({
                   key={card._id}
                   className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
                 >
-                  <Link href={`/article/${card.slug}`} className="group block h-full">
+                  <Link href={`/article/${card.slug}`} prefetch={false} className="group block h-full">
                     <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                       <NewsImage
                         src={card.featuredImage}
@@ -455,7 +459,7 @@ export default function HeroSection({
                         <span className="text-[var(--accent)]">
                           {getCategoryName(card.category, categories)}
                         </span>
-                        <span className="text-slate-400">{estimateReadTime(card.body)}</span>
+                        <span className="text-slate-400">{card.readTime || estimateReadTime(card.body)}</span>
                       </div>
                       <h3 className="font-serif text-lg font-bold leading-snug text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors line-clamp-2">
                         {card.title}

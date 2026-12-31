@@ -23,7 +23,7 @@ export default function SectionBlock({
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-6 bg-[var(--accent)] inline-block" aria-hidden="true" />
             <h2 className="font-serif text-2xl sm:text-[26px] font-bold text-white tracking-tight">
-              <Link href={targetHref} className="hover:text-[var(--accent)] transition-colors">
+              <Link href={targetHref} prefetch={false} className="hover:text-[var(--accent)] transition-colors">
                 {title}
               </Link>
             </h2>
@@ -31,6 +31,7 @@ export default function SectionBlock({
 
           <Link
             href={targetHref}
+            prefetch={false}
             className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:text-white transition-colors"
           >
             <span>View All</span>
@@ -42,6 +43,7 @@ export default function SectionBlock({
           <article className="lg:col-span-6">
             <Link
               href={`/article/${lead.slug}`}
+              prefetch={false}
               className="group relative block aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-900"
             >
               <NewsImage
@@ -72,7 +74,7 @@ export default function SectionBlock({
                 key={item._id}
                 className="bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-sm overflow-hidden transition-colors"
               >
-                <Link href={`/article/${item.slug}`} className="group block h-full">
+                <Link href={`/article/${item.slug}`} prefetch={false} className="group block h-full">
                   <div className="aspect-[16/9] w-full overflow-hidden bg-slate-800">
                     <NewsImage
                       src={item.featuredImage}
@@ -110,7 +112,7 @@ export default function SectionBlock({
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-6 bg-[var(--accent)] inline-block" aria-hidden="true" />
             <h2 className="font-serif text-2xl sm:text-[26px] font-bold text-slate-900 dark:text-white tracking-tight">
-              <Link href={targetHref} className="hover:text-[var(--accent)] transition-colors">
+              <Link href={targetHref} prefetch={false} className="hover:text-[var(--accent)] transition-colors">
                 {title}
               </Link>
             </h2>
@@ -118,6 +120,7 @@ export default function SectionBlock({
 
           <Link
             href={targetHref}
+            prefetch={false}
             className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <span>More</span>
@@ -131,7 +134,7 @@ export default function SectionBlock({
               key={item._id}
               className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
             >
-              <Link href={`/article/${item.slug}`} className="group block h-full">
+              <Link href={`/article/${item.slug}`} prefetch={false} className="group block h-full">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <NewsImage
                     src={item.featuredImage}
@@ -146,7 +149,7 @@ export default function SectionBlock({
                     <span className="text-[var(--accent)]">{item.district}</span>
                     <span className="text-slate-400 inline-flex items-center gap-1">
                       <Clock className="w-3 h-3" />
-                      {estimateReadTime(item.body)}
+                      {item.readTime || estimateReadTime(item.body)}
                     </span>
                   </div>
                   <h3 className="font-serif text-lg font-bold leading-snug text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors line-clamp-2">
@@ -176,7 +179,7 @@ export default function SectionBlock({
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-6 bg-[var(--accent)] inline-block" aria-hidden="true" />
           <h2 className="font-serif text-2xl sm:text-[26px] font-bold text-slate-900 dark:text-white tracking-tight">
-            <Link href={targetHref} className="hover:text-[var(--accent)] transition-colors">
+            <Link href={targetHref} prefetch={false} className="hover:text-[var(--accent)] transition-colors">
               {title}
             </Link>
           </h2>
@@ -194,7 +197,7 @@ export default function SectionBlock({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Section Lead Story */}
         <article className="lg:col-span-5 jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden flex flex-col">
-          <Link href={`/article/${lead.slug}`} className="group block h-full">
+          <Link href={`/article/${lead.slug}`} prefetch={false} className="group block h-full">
             <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
               <NewsImage
                 src={lead.featuredImage}
@@ -207,7 +210,7 @@ export default function SectionBlock({
             <div className="p-4 sm:p-5">
               <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-1.5">
                 <span className="text-[var(--accent)]">{lead.district}</span>
-                <span className="text-slate-400">{estimateReadTime(lead.body)}</span>
+                <span className="text-slate-400">{lead.readTime || estimateReadTime(lead.body)}</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
                 {lead.title}
@@ -229,7 +232,7 @@ export default function SectionBlock({
               key={item._id}
               className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden flex flex-col"
             >
-              <Link href={`/article/${item.slug}`} className="group block h-full">
+              <Link href={`/article/${item.slug}`} prefetch={false} className="group block h-full">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <NewsImage
                     src={item.featuredImage}

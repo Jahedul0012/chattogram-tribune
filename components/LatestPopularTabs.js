@@ -45,7 +45,7 @@ export default function LatestPopularTabs({ latest = [], popular = [] }) {
             key={article._id}
             className="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
           >
-            <Link href={`/article/${article.slug}`} className="flex items-start gap-3 group">
+            <Link href={`/article/${article.slug}`} prefetch={false} className="flex items-start gap-3 group">
               <div className="relative w-16 h-14 shrink-0 overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
                 <NewsImage
                   src={article.featuredImage}

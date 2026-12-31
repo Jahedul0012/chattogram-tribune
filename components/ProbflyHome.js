@@ -153,8 +153,6 @@ const MARQUEE_ITEMS = [
 
 export default function ProbflyHome({ settings = {}, latestArticles = [], projects = [] }) {
   const [openFaq, setOpenFaq] = useState(0);
-  const [activeNav, setActiveNav] = useState('home');
-  const [showTopBtn, setShowTopBtn] = useState(false);
   const [previewProof, setPreviewProof] = useState(null);
 
   useEffect(() => {
@@ -172,22 +170,8 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
     );
     nodes.forEach((el) => io.observe(el));
 
-    const onScroll = () => {
-      const y = window.scrollY || 0;
-      setShowTopBtn(y > 380);
-      const servicesEl = document.getElementById('services');
-      const journalEl = document.getElementById('journal');
-      const sTop = servicesEl ? servicesEl.offsetTop - 220 : Infinity;
-      const jTop = journalEl ? journalEl.offsetTop - 220 : Infinity;
-      if (y >= jTop) setActiveNav('journal');
-      else if (y >= sTop) setActiveNav('services');
-      else setActiveNav('home');
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       io.disconnect();
-      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
@@ -365,6 +349,8 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                   src={HERO_CUTOUT_URL}
                   alt={founderName}
                   draggable={false}
+                  fetchPriority="high"
+                  decoding="async"
                   className="relative z-10 w-64 sm:w-72 md:w-80 h-auto object-contain drop-shadow-[0_20px_35px_rgba(0,85,255,0.22)] select-none pointer-events-none"
                 />
 
@@ -449,6 +435,8 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                         <img
                           src={proof.screenshotUrl}
                           alt={proof.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -748,6 +736,8 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                       <img
                         src={proj.screenshotUrl}
                         alt={proj.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 shadow">
@@ -880,6 +870,7 @@ export default function ProbflyHome({ settings = {}, latestArticles = [], projec
                 <Link
                   key={art._id}
                   href={`/article/${art.slug}`}
+                  prefetch={false}
                   className="pf-card-lift group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#0055FF] flex flex-col"
                 >
                   <div className="aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">

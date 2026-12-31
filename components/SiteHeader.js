@@ -26,6 +26,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [isDark, setIsDark] = useState(false);
+  const [pendingHref, setPendingHref] = useState('');
 
   const isAdmin = pathname && pathname.startsWith('/admin');
 
@@ -50,6 +51,7 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
   useEffect(() => {
     setDrawerOpen(false);
     setSearchOpen(false);
+    setPendingHref('');
   }, [pathname]);
 
   function toggleColorMode() {
@@ -70,9 +72,10 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
     setSearchOpen(false);
   }
 
+  const activePath = pendingHref || pathname;
   const isActive = (href) => {
-    if (href === '/') return pathname === '/';
-    return pathname === href || pathname.startsWith(`${href}/`);
+    if (href === '/') return activePath === '/';
+    return activePath === href || activePath.startsWith(`${href}/`);
   };
 
   return (
@@ -254,6 +257,8 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
                     <Link
                       key={cat.href}
                       href={cat.href}
+                      prefetch={false}
+                      onClick={() => setPendingHref(cat.href)}
                       className="rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-[#0055FF] hover:text-white text-slate-700 dark:text-slate-300 text-xs font-semibold px-3 py-1.5 transition-colors"
                     >
                       {cat.label}
@@ -286,8 +291,9 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
           <div className="flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#050A1F]/85 backdrop-blur-xl border border-white/20 px-2 py-1.5 shadow-[0_16px_44px_-8px_rgba(0,85,255,0.45)] text-[11px] font-bold uppercase tracking-wider text-slate-200">
             <Link
               href="/"
-              className={`px-3 py-2 rounded-full transition-all duration-300 ${
-                pathname === '/'
+              onClick={() => pathname !== '/' && setPendingHref('/')}
+              className={`px-3 py-2 rounded-full transition-all duration-200 ${
+                activePath === '/'
                   ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
                   : 'hover:bg-white/10 hover:text-white'
               }`}
@@ -296,7 +302,8 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             </Link>
             <Link
               href="/portfolio"
-              className={`inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-300 ${
+              onClick={() => pathname !== '/portfolio' && setPendingHref('/portfolio')}
+              className={`inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-200 ${
                 isActive('/portfolio')
                   ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
                   : 'hover:bg-white/10 hover:text-white'
@@ -307,7 +314,8 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             </Link>
             <Link
               href="/news"
-              className={`inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-300 ${
+              onClick={() => pathname !== '/news' && setPendingHref('/news')}
+              className={`inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-200 ${
                 isActive('/news') || isActive('/category') || isActive('/article')
                   ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
                   : 'hover:bg-white/10 hover:text-white'
@@ -318,7 +326,8 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             </Link>
             <Link
               href="/about"
-              className={`hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-300 ${
+              onClick={() => pathname !== '/about' && setPendingHref('/about')}
+              className={`hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-200 ${
                 isActive('/about')
                   ? 'bg-[#0055FF] text-white shadow-md shadow-blue-500/40'
                   : 'hover:bg-white/10 hover:text-white'
@@ -329,7 +338,8 @@ export default function SiteHeader({ settings, formattedDate, categories = [] })
             </Link>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-full bg-white text-[#050A1F] hover:bg-[#0055FF] hover:text-white transition-all duration-300 hover:scale-105 whitespace-nowrap"
+              onClick={() => pathname !== '/contact' && setPendingHref('/contact')}
+              className="px-4 py-2 rounded-full bg-white text-[#050A1F] hover:bg-[#0055FF] hover:text-white transition-all duration-200 hover:scale-105 whitespace-nowrap"
             >
               Talk to Me
             </Link>

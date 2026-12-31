@@ -30,6 +30,7 @@ export default function NewsImage({
       src={imgSrc}
       alt={alt || 'Jahedul Islam Hridoy News photo'}
       loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       onError={() => {
         if (imgSrc !== fallback) {
           setImgSrc(fallback);

@@ -77,6 +77,7 @@ export default function AreaNewsWidget() {
           <Link
             key={d}
             href={`/search?district=${encodeURIComponent(d)}`}
+            prefetch={false}
             className="text-xs font-medium px-2.5 py-1 rounded bg-slate-800/80 text-slate-200 hover:bg-[var(--accent)] hover:text-white transition-colors"
           >
             {d}
