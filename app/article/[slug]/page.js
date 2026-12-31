@@ -14,9 +14,8 @@ import { estimateReadTime, formatDateTime, formatRelativeTime } from '@/lib/form
 import NewsImage from '@/components/NewsImage';
 import ReadingProgress from '@/components/ReadingProgress';
 import ArticleBodyReader from '@/components/ArticleBodyReader';
-import ContentProtection from '@/components/ContentProtection';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 function getBaseUrl(settings) {
   const domain = settings?.domain?.trim();
@@ -89,8 +88,8 @@ export default async function ArticlePage({ params }) {
   const pubYear = new Date(article.publishedAt).getFullYear();
 
   const [sameCategory, popular] = await Promise.all([
-    getArticles({ category: article.category, sort: 'latest', limit: 6 }),
-    getArticles({ sort: 'popular', limit: 5 }),
+    getArticles({ category: article.category, sort: 'latest', limit: 6, summaryOnly: true }),
+    getArticles({ sort: 'popular', limit: 5, summaryOnly: true }),
   ]);
 
   const related = sameCategory.filter((a) => a.slug !== article.slug).slice(0, 4);
@@ -136,7 +135,6 @@ export default async function ArticlePage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <ReadingProgress />
-      <ContentProtection canonicalUrl={canonicalUrl} siteName={siteName} />
 
       <div className="max-w-newspaper mx-auto px-4 py-6">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-5">
@@ -326,7 +324,7 @@ export default async function ArticlePage({ params }) {
                 <ol className="divide-y divide-slate-200 dark:divide-slate-800">
                   {popular.map((item, idx) => (
                     <li key={item._id} className="py-3 first:pt-1">
-                      <Link href={`/article/${item.slug}`} className="group flex items-start gap-3">
+                      <Link href={`/article/${item.slug}`} prefetch={false} className="group flex items-start gap-3">
                         <span className="font-serif font-extrabold text-lg text-[var(--accent)] w-5 shrink-0">
                           {idx + 1}
                         </span>
@@ -370,7 +368,7 @@ export default async function ArticlePage({ params }) {
                   key={item._id}
                   className="jannah-card border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden"
                 >
-                  <Link href={`/article/${item.slug}`} className="group block h-full">
+                  <Link href={`/article/${item.slug}`} prefetch={false} className="group block h-full">
                     <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                       <NewsImage
                         src={item.featuredImage}
