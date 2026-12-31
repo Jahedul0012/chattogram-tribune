@@ -12,7 +12,7 @@ import {
 import { getPortfolioProjects, getSettings } from '@/lib/data';
 import PortfolioClient from '@/components/PortfolioClient';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Portfolio & Work Proof | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
