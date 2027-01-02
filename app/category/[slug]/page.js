@@ -7,11 +7,18 @@ import NewsImage from '@/components/NewsImage';
 export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
+  const slug = decodeURIComponent(params.slug).toLowerCase();
   const categories = await getCategories();
-  const title = getCategoryName(params.slug, categories);
+  const title = getCategoryName(slug, categories);
   return {
     title: `${title} News`,
     description: `Latest ${title} news, reports, and analysis from Jahedul Islam Hridoy Tribune.`,
+    alternates: {
+      canonical: `/category/${encodeURIComponent(slug)}`,
+    },
+    openGraph: {
+      url: `https://jahedulislamhridoy.com/category/${encodeURIComponent(slug)}`,
+    },
   };
 }
 
@@ -150,7 +157,7 @@ export default async function CategoryPage({ params }) {
 
                 <ol className="divide-y divide-slate-200 dark:divide-slate-800">
                   {popularArticles.map((art, index) => (
-                    <li key={art._id} className="py-3 first:pt-1">
+                    <li key={art._id} className="py-3.5 first:pt-1">
                       <Link href={`/article/${art.slug}`} prefetch={false} className="group flex items-start gap-3">
                         <span className="font-serif font-extrabold text-xl leading-none text-[var(--accent)] w-6 shrink-0">
                           {index + 1}
