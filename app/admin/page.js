@@ -7,6 +7,10 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Newsroom Admin',
   description: 'Jahedul Islam Hridoy Tribune content management dashboard.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminPage() {
