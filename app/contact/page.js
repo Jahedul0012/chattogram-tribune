@@ -18,6 +18,12 @@ export const metadata = {
   title: 'Contact & Direct Case Desk',
   description:
     'Contact Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) directly for social media security support, fake page removal, web development, or newsroom inquiries.',
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/contact',
+  },
 };
 
 export default async function ContactPage() {
