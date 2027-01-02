@@ -18,6 +18,12 @@ export const metadata = {
   title: 'About Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
     'Official profile of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Founder, Chief Editor & Digital Creator.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/about',
+  },
 };
 
 export default async function AboutPage() {
