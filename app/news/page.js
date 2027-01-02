@@ -13,6 +13,12 @@ export const metadata = {
   title: 'News Portal & Articles | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
     'Independent digital news portal covering Bangladesh, Chattogram, Business, Sports, Opinion, and Culture.',
+  alternates: {
+    canonical: '/news',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/news',
+  },
 };
 
 const NEWS_SECTIONS = [
