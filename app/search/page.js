@@ -10,6 +10,13 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Search Stories',
   description: 'Search Jahedul Islam Hridoy Tribune news archive by keyword, district, or section.',
+  alternates: {
+    canonical: '/search',
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default async function SearchPage({ searchParams }) {
