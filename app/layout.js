@@ -28,9 +28,6 @@ export const metadata = {
   authors: [{ name: 'Jahedul Islam Hridoy', url: 'https://jahedulislamhridoy.com/about' }],
   creator: 'Jahedul Islam Hridoy',
   publisher: 'Jahedul Islam Hridoy',
-  alternates: {
-    canonical: 'https://jahedulislamhridoy.com',
-  },
   openGraph: {
     type: 'website',
     url: 'https://jahedulislamhridoy.com',
