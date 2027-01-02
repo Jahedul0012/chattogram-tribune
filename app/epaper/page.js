@@ -9,6 +9,12 @@ export const revalidate = 60;
 export const metadata = {
   title: 'E-Paper — Front Page Edition',
   description: "Read today's broadsheet front page digital edition of Jahedul Islam Hridoy Tribune.",
+  alternates: {
+    canonical: '/epaper',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/epaper',
+  },
 };
 
 export default async function EPaperPage() {
