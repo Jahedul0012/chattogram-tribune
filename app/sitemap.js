@@ -17,7 +17,6 @@ export default async function sitemap() {
     { path: '/contact', freq: 'monthly', priority: 0.75 },
     { path: '/dmca', freq: 'monthly', priority: 0.7 },
     { path: '/epaper', freq: 'daily', priority: 0.7 },
-    { path: '/search', freq: 'weekly', priority: 0.6 },
   ].map((item) => ({
     url: `${baseUrl}${item.path}`,
     lastModified: new Date(),
