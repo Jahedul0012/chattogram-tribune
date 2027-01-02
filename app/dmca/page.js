@@ -8,6 +8,12 @@ export const metadata = {
   title: 'Copyright & DMCA Protection Policy',
   description:
     'Official copyright ownership, anti-plagiarism notice, and DMCA takedown procedure for Jahedul Islam Hridoy Tribune.',
+  alternates: {
+    canonical: '/dmca',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/dmca',
+  },
 };
 
 export default async function DmcaPage() {
