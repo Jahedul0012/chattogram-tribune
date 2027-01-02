@@ -18,6 +18,12 @@ export const metadata = {
   title: 'Portfolio & Work Proof | Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়)',
   description:
     'Official portfolio & verified work proof of Jahedul Islam Hridoy (জাহিদুল ইসলাম হৃদয়) — Fake Page Removals, Harassment Cases Resolved, Web Platforms & Tools.',
+  alternates: {
+    canonical: '/portfolio',
+  },
+  openGraph: {
+    url: 'https://jahedulislamhridoy.com/portfolio',
+  },
 };
 
 const SKILLS = [
